@@ -11,7 +11,7 @@ export default function ProfileSection() {
   const translations = useTranslations()
 
   return (
-    <header className="grid grid-cols-1 items-center justify-items-center gap-8 md:grid-cols-[180px_1fr] md:justify-items-stretch md:gap-16">
+    <header className="grid grid-cols-1 items-center justify-items-center gap-3 md:grid-cols-[180px_1fr] md:justify-items-stretch md:gap-16">
       <HomeAvatarMotion className="size-[180px] shrink-0 overflow-hidden rounded-[64px] border border-[#eaeaea]">
         <Image
           src={avatar}

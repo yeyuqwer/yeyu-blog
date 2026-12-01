@@ -27,7 +27,7 @@ export default function HomeFooter() {
   const translations = useTranslations()
 
   return (
-    <footer className="mx-auto mt-auto flex w-full max-w-[550px] items-center justify-between gap-4 px-4 pb-1 font-serif text-sm md:px-0">
+    <footer className="flex items-center justify-between gap-4 pb-2 text-sm">
       <HomeTextMotion className="shrink-0" delay={220}>
         <p className="leading-5">
           © {new Date().getFullYear()}{' '}

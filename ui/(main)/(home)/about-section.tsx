@@ -8,7 +8,7 @@ export default function AboutSection() {
   const translations = useTranslations()
 
   return (
-    <div className="mt-10 space-y-7 text-[16px] leading-8">
+    <div className="space-y-3 text-[16px] leading-8 sm:space-y-4">
       {translations.home.about.map((section, index) => (
         <HomeTextMotion key={section.id} delay={140 + index * 40}>
           {section.paragraphs.map((paragraph, paragraphIndex) => (
