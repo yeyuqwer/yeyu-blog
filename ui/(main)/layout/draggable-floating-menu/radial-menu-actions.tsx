@@ -1,9 +1,9 @@
 'use client'
 
 import { Popover } from '@base-ui/react/popover'
-import { useTheme } from 'next-themes'
 import { type RefObject, useId } from 'react'
 import { Eye, EyeSlash, Moon, Pause, Play, Sun, Tuning4, Wind, X } from 'reicon-react'
+import { useThemeToggle } from '@/hooks/common/use-theme-toggle'
 import { cn } from '@/lib/utils/common/shadcn'
 import { useBackgroundMusicActions, useIsPlaying } from '@/store/use-background-music-store'
 import {
@@ -36,7 +36,7 @@ export default function RadialMenuActions({
   onSelect: () => void
 }) {
   const translations = useTranslations()
-  const { setTheme, resolvedTheme } = useTheme()
+  const { resolvedTheme, toggleTheme } = useThemeToggle()
   const isPlaying = useIsPlaying()
   const isBackgroundOnly = useIsBackgroundOnly()
   const isCloudAnimationRunning = useIsCloudAnimationRunning()
@@ -53,7 +53,7 @@ export default function RadialMenuActions({
           : translations.common.switchToDarkTheme,
       Icon: resolvedTheme === 'dark' ? Sun : Moon,
       isActive: false,
-      onSelect: () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'),
+      onSelect: toggleTheme,
     },
     {
       id: 'music',
