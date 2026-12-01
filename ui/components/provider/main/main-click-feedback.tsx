@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useEffect } from 'react'
 import { playTick } from '@/lib/core/sound/bencho-sounds'
 
 const clickFeedbackSelector = [
@@ -16,27 +16,26 @@ const clickFeedbackSelector = [
   '[role="menuitem"]',
 ].join(',')
 
-export function MainClickFeedback({ children }: { children: ReactNode }) {
-  return (
-    <div
-      className="contents"
-      onClickCapture={event => {
-        if (!(event.target instanceof Element)) return
+export function MainClickFeedback() {
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return
 
-        const control = event.target.closest(clickFeedbackSelector)
-        if (
-          control == null ||
-          control.matches(':disabled, [disabled], [data-disabled]') ||
-          control.closest('[inert], [aria-disabled="true"]') != null ||
-          control.getAttribute('data-click-sound') === 'manual'
-        ) {
-          return
-        }
+      const control = event.target.closest(clickFeedbackSelector)
+      if (
+        control == null ||
+        control.matches(':disabled, [disabled], [data-disabled], [data-click-sound="manual"]') ||
+        control.closest('[inert], [aria-disabled="true"], [data-sileo-viewport]') != null
+      ) {
+        return
+      }
 
-        playTick()
-      }}
-    >
-      {children}
-    </div>
-  )
+      playTick()
+    }
+
+    document.addEventListener('click', handleClick, true)
+    return () => document.removeEventListener('click', handleClick, true)
+  }, [])
+
+  return null
 }

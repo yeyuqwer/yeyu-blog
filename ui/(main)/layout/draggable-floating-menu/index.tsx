@@ -18,7 +18,8 @@ import { cn } from '@/lib/utils/common/shadcn'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import FluidOrb from '@/ui/shadcn/fluid-orb'
 import { FloatingMenuActionButton } from './floating-menu-action-button'
-import RadialMenuActions, { radialOffsets } from './radial-menu-actions'
+import RadialMenuActions from './radial-menu-actions'
+import { radialOffsets } from './radial-offsets'
 
 const subscribePortal = (onStoreChange: () => void) => {
   const frame = requestAnimationFrame(onStoreChange)

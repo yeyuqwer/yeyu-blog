@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 import { useHasInjectedWallet } from '@/hooks/web3/use-has-injected-wallet'
 import { useSession } from '@/lib/core/auth/client'
 import { isEmailLoggedIn, isWalletLoggedIn } from '@/lib/core/auth/utils'
@@ -11,17 +11,36 @@ import { WalletLoginSection } from './wallet-login-section'
 import { Web2UserPanel } from './web2-user-panel'
 import { Web3UserPanel } from './web3-user-panel'
 
+function LoginOptions({
+  hasWalletLogin,
+  isLoginPending,
+  setIsWalletSigningIn,
+}: ComponentProps<typeof WalletLoginSection> & { hasWalletLogin: boolean }) {
+  return (
+    <>
+      {!isLoginPending && (
+        <LoginPanel hasWalletLogin={hasWalletLogin} isActionPending={isLoginPending} />
+      )}
+      {hasWalletLogin && (
+        <WalletLoginSection
+          isLoginPending={isLoginPending}
+          setIsWalletSigningIn={setIsWalletSigningIn}
+        />
+      )}
+    </>
+  )
+}
+
 export const LoginModalContent = () => {
   const reducedMotion = useReducedMotion()
   const hasInjectedWallet = useHasInjectedWallet()
-  const [isWalletSigningIn, setIsWalletSigningIn] = useState(false)
+  const [isLoginPending, setIsWalletSigningIn] = useState(false)
 
   const { data: session } = useSession()
   const isWalletUser = isWalletLoggedIn({ data: session })
   const isEmailUser = isEmailLoggedIn({ data: session })
-  const isLoginPending = isWalletSigningIn
-  const hasWalletLogin = hasInjectedWallet && !isEmailUser && !isWalletUser
   const contentKey = isEmailUser ? 'email-user' : isWalletUser ? 'wallet-user' : 'login'
+  const hasWalletLogin = hasInjectedWallet && contentKey === 'login'
 
   return (
     <AnimatePresence initial={false} mode="wait">
@@ -37,22 +56,16 @@ export const LoginModalContent = () => {
           !isLoginPending && hasWalletLogin ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1',
         )}
       >
-        {isEmailUser ? (
+        {contentKey === 'email-user' ? (
           <Web2UserPanel />
-        ) : isWalletUser ? (
+        ) : contentKey === 'wallet-user' ? (
           <Web3UserPanel />
         ) : (
-          <>
-            {!isLoginPending ? (
-              <LoginPanel hasWalletLogin={hasWalletLogin} isActionPending={isLoginPending} />
-            ) : null}
-            {hasWalletLogin ? (
-              <WalletLoginSection
-                isLoginPending={isLoginPending}
-                setIsWalletSigningIn={setIsWalletSigningIn}
-              />
-            ) : null}
-          </>
+          <LoginOptions
+            hasWalletLogin={hasWalletLogin}
+            isLoginPending={isLoginPending}
+            setIsWalletSigningIn={setIsWalletSigningIn}
+          />
         )}
       </motion.div>
     </AnimatePresence>

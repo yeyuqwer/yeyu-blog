@@ -7,6 +7,9 @@ import { Button } from '@/ui/shadcn/button'
 import { Textarea } from '@/ui/shadcn/textarea'
 import { maxCommentLength } from './constant'
 
+const MotionTextarea = motion.create(Textarea)
+const resizeTransition = { type: 'spring', bounce: 0.22, duration: 0.42 } as const
+
 export function CommentComposer({
   value,
   onChange,
@@ -49,15 +52,16 @@ export function CommentComposer({
         </div>
       ) : null}
       <motion.div
-        initial={false}
-        animate={{ height: isExpanded ? 160 : 112 }}
-        transition={
-          reducedMotion ? { duration: 0 } : { type: 'spring', bounce: 0.22, duration: 0.42 }
-        }
-        style={{ borderRadius: 20 }}
+        layout={reducedMotion ? false : 'size'}
+        layoutDependency={isExpanded}
+        transition={resizeTransition}
+        style={{ height: isExpanded ? 160 : 112, borderRadius: 20 }}
         className="flex flex-col overflow-hidden border border-black/12 bg-white/80 transition-[border-color,box-shadow] duration-160 focus-within:border-black/35 focus-within:shadow-[0_0_0_1px_rgba(0,0,0,0.04)] motion-reduce:transition-none dark:border-white/12 dark:bg-white/[0.035] dark:focus-within:border-white/35 dark:focus-within:shadow-none"
       >
-        <Textarea
+        <MotionTextarea
+          layout={reducedMotion ? false : 'position'}
+          layoutDependency={isExpanded}
+          transition={resizeTransition}
           placeholder={placeholder}
           value={value}
           readOnly={isSubmitting}
@@ -69,7 +73,12 @@ export function CommentComposer({
           }}
           className="field-sizing-fixed h-auto min-h-0 flex-1 resize-none overflow-y-auto rounded-none border-0 bg-transparent px-4 py-2 text-sm leading-5 text-black/85 shadow-none placeholder:text-black/40 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent dark:text-white/90 dark:placeholder:text-white/40 dark:aria-invalid:ring-0"
         />
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 pt-1 pb-3">
+        <motion.div
+          layout={reducedMotion ? false : 'position'}
+          layoutDependency={isExpanded}
+          transition={resizeTransition}
+          className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 pt-1 pb-3"
+        >
           <span
             id={countId}
             className={
@@ -108,7 +117,7 @@ export function CommentComposer({
               </LanguageText>
             </Button>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   )

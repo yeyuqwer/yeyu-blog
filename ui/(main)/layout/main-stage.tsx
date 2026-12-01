@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { startTransition, useEffect, useState } from 'react'
+import { startTransition, useEffect, useState, useSyncExternalStore } from 'react'
 import { useIsBackgroundOnly } from '@/store/use-sky-background-store'
 import './background/background.css'
 
@@ -14,31 +14,29 @@ const DraggableFloatingMenu = dynamic(
   { ssr: false },
 )
 
+function subscribeToPageLoad(onLoad: () => void) {
+  window.addEventListener('load', onLoad, { once: true })
+  return () => window.removeEventListener('load', onLoad)
+}
+
+const isPageLoaded = () => document.readyState === 'complete'
+const getServerPageLoaded = () => false
+
 export function MainStage({ children }: { children: React.ReactNode }) {
   const isBackgroundOnly = useIsBackgroundOnly()
+  const hasLoaded = useSyncExternalStore(subscribeToPageLoad, isPageLoaded, getServerPageLoaded)
   const [areEffectsReady, setAreEffectsReady] = useState(false)
   const [isBackgroundReady, setIsBackgroundReady] = useState(false)
 
   useEffect(() => {
-    let timeoutId = 0
-    const scheduleBackground = () => {
-      // CSS entrance animations can paint before background code is downloaded.
-      timeoutId = window.setTimeout(() => {
-        startTransition(() => setIsBackgroundReady(true))
-      }, 1_000)
-    }
+    if (!hasLoaded) return
 
-    if (document.readyState === 'complete') {
-      scheduleBackground()
-    } else {
-      window.addEventListener('load', scheduleBackground, { once: true })
-    }
-
-    return () => {
-      window.removeEventListener('load', scheduleBackground)
-      window.clearTimeout(timeoutId)
-    }
-  }, [])
+    // CSS entrance animations can paint before background code is downloaded.
+    const timeoutId = window.setTimeout(() => {
+      startTransition(() => setIsBackgroundReady(true))
+    }, 1_000)
+    return () => window.clearTimeout(timeoutId)
+  }, [hasLoaded])
 
   useEffect(() => {
     // Let the page paint before downloading and mounting decorative effects.

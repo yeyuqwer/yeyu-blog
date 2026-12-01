@@ -125,10 +125,10 @@ export const messages = {
     },
     friendLinkApplyModal: {
       title: '申请友链',
-      description: [
-        '申请说明：技术博客或生活记录，需 HTTPS、无广告 ~',
-        '已添加本站 / 站点可访问 / 内容合规 ~',
-      ],
+      description: {
+        siteRequirements: '申请说明：技术博客或生活记录，需 HTTPS、无广告 ~',
+        submissionRequirements: '已添加本站 / 站点可访问 / 内容合规 ~',
+      },
       copied: '已复制',
       copySiteInfo: '复制本站信息',
       cancel: '取消',
@@ -296,10 +296,11 @@ export const messages = {
     },
     friendLinkApplyModal: {
       title: 'Apply for a friend link',
-      description: [
-        'For tech blogs or personal journals using HTTPS and no ads ~',
-        'Please add this site first and ensure your site is accessible and compliant ~',
-      ],
+      description: {
+        siteRequirements: 'For tech blogs or personal journals using HTTPS and no ads ~',
+        submissionRequirements:
+          'Please add this site first and ensure your site is accessible and compliant ~',
+      },
       copied: 'Copied',
       copySiteInfo: 'Copy my site info',
       cancel: 'Cancel',

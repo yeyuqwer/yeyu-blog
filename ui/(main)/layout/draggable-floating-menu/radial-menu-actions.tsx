@@ -13,13 +13,8 @@ import {
 } from '@/store/use-sky-background-store'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'
+import { radialOffsets } from './radial-offsets'
 import { SkyBackgroundControls } from './sky-background-controls'
-
-// Bencho's half-circle fan: 48px options, 28ms stagger, and a spring-shaped CSS easing.
-export const radialOffsets = [-180, -135, -90, -45, 0].map(angle => ({
-  x: Math.round(Math.cos((angle * Math.PI) / 180) * 84),
-  y: Math.round(Math.sin((angle * Math.PI) / 180) * 84),
-}))
 
 export default function RadialMenuActions({
   id,

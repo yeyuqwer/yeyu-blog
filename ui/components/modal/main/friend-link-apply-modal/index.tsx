@@ -83,11 +83,13 @@ const FriendLinkApplyModalContent = () => {
       title={<LanguageText>{translations.friendLinkApplyModal.title}</LanguageText>}
       description={
         <>
-          {translations.friendLinkApplyModal.description.map((description, index) => (
-            <span key={index} className="block">
-              <LanguageText delay={index * 30}>{description}</LanguageText>
-            </span>
-          ))}
+          {Object.entries(translations.friendLinkApplyModal.description).map(
+            ([id, description], index) => (
+              <span key={id} className="block">
+                <LanguageText delay={index * 30}>{description}</LanguageText>
+              </span>
+            ),
+          )}
         </>
       }
       footer={

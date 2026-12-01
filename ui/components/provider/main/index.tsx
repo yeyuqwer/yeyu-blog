@@ -6,9 +6,8 @@ import { MainModalProvider } from './main-modal-provider'
 export default function MainProvider({ children }: { children: React.ReactNode }) {
   return (
     <LanguageProvider>
-      <MainClickFeedback>
-        <MainModalProvider>{children}</MainModalProvider>
-      </MainClickFeedback>
+      <MainClickFeedback />
+      <MainModalProvider>{children}</MainModalProvider>
     </LanguageProvider>
   )
 }

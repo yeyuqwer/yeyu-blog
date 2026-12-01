@@ -132,7 +132,7 @@ export default function Loading() {
         return
       }
 
-      frameId ??= requestAnimationFrame(render)
+      if (frameId === null) frameId = requestAnimationFrame(render)
     }
 
     const observer = new IntersectionObserver(([entry]) => {

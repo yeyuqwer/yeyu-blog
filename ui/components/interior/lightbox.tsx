@@ -4,9 +4,9 @@ import {
   AnimatePresence,
   animate,
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
+  useTransform,
 } from 'motion/react'
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -484,7 +484,7 @@ function Stage({
   const fs = useMotionValue(1)
   const fo = useMotionValue(0)
   const fr = useMotionValue(14)
-  const clipPath = useMotionTemplate`inset(0 round ${fr}px)`
+  const clipPath = useTransform(fr, radius => `inset(0 round ${radius}px)`)
 
   const { frameRef, contentRef, bind, scale, x, y, zoomed, settledZoom, reset, zoomAt } =
     useLightbox({ maxScale, onDismiss: onClose })
