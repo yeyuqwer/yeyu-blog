@@ -1,8 +1,8 @@
 'use client'
 
 import type { Dispatch, SetStateAction } from 'react'
-import { Plus, RotateCw, Search } from 'lucide-react'
 import { useRef } from 'react'
+import { Plus, RotateLeft, Search } from 'reicon-react'
 import { useModalActions } from '@/store/use-modal-store'
 import { Button } from '@/ui/shadcn/button'
 import { Input } from '@/ui/shadcn/input'
@@ -39,7 +39,7 @@ function TagSearch({ setQuery }: { setQuery: Dispatch<SetStateAction<string>> })
           }
         }}
       >
-        <Search />
+        <Search aria-hidden />
         搜索
       </Button>
 
@@ -54,7 +54,7 @@ function TagSearch({ setQuery }: { setQuery: Dispatch<SetStateAction<string>> })
           setQuery('')
         }}
       >
-        <RotateCw />
+        <RotateLeft aria-hidden />
         重置
       </Button>
       <Button
@@ -64,7 +64,7 @@ function TagSearch({ setQuery }: { setQuery: Dispatch<SetStateAction<string>> })
         }}
         className="cursor-pointer"
       >
-        <Plus />
+        <Plus aria-hidden />
         新建标签
       </Button>
     </div>

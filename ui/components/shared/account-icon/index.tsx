@@ -3,7 +3,7 @@
 import type { ComponentProps, FC } from 'react'
 import type { Address } from 'viem'
 import { GradientAvatar } from '@outpacelabs/avatars'
-import { User } from 'lucide-react'
+import { User } from 'reicon-react'
 import { cn } from '@/lib/utils/common/shadcn'
 
 export const AccountIcon: FC<
@@ -27,7 +27,7 @@ export const AccountIcon: FC<
           style={{ width: '100%', height: '100%' }}
         />
       ) : (
-        <User className="size-[62%]" />
+        <User aria-hidden className="size-[62%]" />
       )}
     </div>
   )

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Menu as DropdownMenuPrimitive } from "@base-ui/react/menu"
-import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
+import { Check, ChevronRight, Record } from "reicon-react"
 
 import { cn } from "@/lib/utils/common/shadcn"
 
@@ -114,7 +114,7 @@ function DropdownMenuCheckboxItem({
       {...props}
     >
       <DropdownMenuPrimitive.CheckboxItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-        <CheckIcon className="size-4" />
+        <Check aria-hidden className="size-4" />
       </DropdownMenuPrimitive.CheckboxItemIndicator>
       {children}
     </DropdownMenuPrimitive.CheckboxItem>
@@ -147,7 +147,7 @@ function DropdownMenuRadioItem({
       {...props}
     >
       <DropdownMenuPrimitive.RadioItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-        <CircleIcon className="size-2 fill-current" />
+        <Record aria-hidden weight="Filled" className="size-2" />
       </DropdownMenuPrimitive.RadioItemIndicator>
       {children}
     </DropdownMenuPrimitive.RadioItem>
@@ -233,7 +233,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto size-4" />
+      <ChevronRight aria-hidden className="ml-auto size-4" />
     </DropdownMenuPrimitive.SubmenuTrigger>
   )
 }

@@ -5,10 +5,10 @@ import type { blogs } from '@/db/schema'
 import type { ArticleDTO } from './type'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { File, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type FC, useEffect } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
+import { Floppy2, Loader } from 'reicon-react'
 import { sileo } from 'sileo'
 import { useBlogTagsQuery } from '@/hooks/api/tag/use-blog-tags-query'
 import { createBlog } from '@/lib/api/blog/create-blog'
@@ -242,12 +242,12 @@ export const BlogEditForm: FC<{
         <Button type="submit" className="w-full" disabled={isPending}>
           {isPending ? (
             <>
-              <Loader2 className="mr-2 size-4 animate-spin" />
+              <Loader aria-hidden className="mr-2 size-4 animate-spin" />
               保存中...
             </>
           ) : (
             <>
-              <File className="mr-2 size-4" />
+              <Floppy2 aria-hidden className="mr-2 size-4" />
               保存
             </>
           )}

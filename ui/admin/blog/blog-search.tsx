@@ -1,9 +1,9 @@
 'use client'
 
 import type { Dispatch, SetStateAction } from 'react'
-import { Plus, RotateCw, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useRef } from 'react'
+import { Plus, RotateLeft, Search } from 'reicon-react'
 import { cn } from '@/lib/utils/common/shadcn'
 import { Button, buttonVariants } from '@/ui/shadcn/button'
 import { Input } from '@/ui/shadcn/input'
@@ -40,7 +40,7 @@ function BlogSearch({ setQuery }: { setQuery: Dispatch<SetStateAction<string>> }
         }}
         className="cursor-pointer"
       >
-        <Search />
+        <Search aria-hidden />
         搜索
       </Button>
 
@@ -55,7 +55,7 @@ function BlogSearch({ setQuery }: { setQuery: Dispatch<SetStateAction<string>> }
           setQuery('')
         }}
       >
-        <RotateCw />
+        <RotateLeft aria-hidden />
         重置
       </Button>
 
@@ -63,7 +63,7 @@ function BlogSearch({ setQuery }: { setQuery: Dispatch<SetStateAction<string>> }
         className={cn(buttonVariants({ variant: 'secondary' }), 'cursor-pointer')}
         href="blog/edit"
       >
-        <Plus />
+        <Plus aria-hidden />
         创建博客
       </Link>
     </section>

@@ -1,9 +1,9 @@
 'use client'
 
 import { Popover } from '@base-ui/react/popover'
-import { Eye, EyeOff, Moon, SlidersHorizontal, Sun, Volume2, VolumeX, Wind, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { type RefObject, useId } from 'react'
+import { Eye, EyeSlash, Moon, Pause, Play, Sun, Tuning4, Wind, X } from 'reicon-react'
 import { cn } from '@/lib/utils/common/shadcn'
 import { useBackgroundMusicActions, useIsPlaying } from '@/store/use-background-music-store'
 import {
@@ -58,7 +58,7 @@ export default function RadialMenuActions({
     {
       id: 'music',
       label: isPlaying ? translations.common.pauseMusic : translations.common.playMusic,
-      Icon: isPlaying ? Volume2 : VolumeX,
+      Icon: isPlaying ? Pause : Play,
       isActive: isPlaying,
       onSelect: () => (isPlaying ? pause() : play()),
     },
@@ -67,7 +67,7 @@ export default function RadialMenuActions({
       label: isBackgroundOnly
         ? translations.common.showFullInterface
         : translations.common.showBackgroundOnly,
-      Icon: isBackgroundOnly ? EyeOff : Eye,
+      Icon: isBackgroundOnly ? Eye : EyeSlash,
       isActive: isBackgroundOnly,
       onSelect: () => setBackgroundOnly(!isBackgroundOnly),
     },
@@ -83,7 +83,7 @@ export default function RadialMenuActions({
     {
       id: 'sky',
       label: translations.common.skySettings,
-      Icon: SlidersHorizontal,
+      Icon: Tuning4,
       isActive: isSkyOpen,
       onSelect: undefined,
     },

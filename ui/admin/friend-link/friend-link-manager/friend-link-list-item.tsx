@@ -1,8 +1,8 @@
 import type { AdminFriendLinkRecord } from '@/lib/api/friend-link/get-admin-friend-links'
 import type { FriendLinkState } from '@/lib/api/friend-link/type'
-import { Check, ExternalLink, Mail, Pencil, RefreshCcw, Trash2, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowUpRightSquare, Check, Clock, Edit2, Envelope, Trash2, X } from 'reicon-react'
 import { prettyDateTime } from '@/lib/utils/common/time'
 import { Badge } from '@/ui/shadcn/badge'
 import { Button } from '@/ui/shadcn/button'
@@ -54,7 +54,7 @@ export function FriendLinkListItem({
                   href={`mailto:${friendLink.email}`}
                   className="text-foreground inline-flex min-w-0 items-center gap-1 underline underline-offset-4"
                 >
-                  <Mail className="size-3 shrink-0" />
+                  <Envelope aria-hidden className="size-3 shrink-0" />
                   <span className="truncate">{friendLink.email}</span>
                 </a>
               ) : null}
@@ -65,7 +65,7 @@ export function FriendLinkListItem({
                 className="text-foreground inline-flex min-w-0 items-center gap-1 underline underline-offset-4"
               >
                 <span className="truncate">{friendLink.siteUrl}</span>
-                <ExternalLink className="size-3 shrink-0" />
+                <ArrowUpRightSquare aria-hidden className="size-3 shrink-0" />
               </Link>
             </div>
             <time className="text-muted-foreground mt-1 block text-xs">
@@ -85,7 +85,7 @@ export function FriendLinkListItem({
               onEditClick(friendLink)
             }}
           >
-            <Pencil className="size-4" />
+            <Edit2 aria-hidden className="size-4" />
             修改
           </Button>
           <Button
@@ -98,7 +98,7 @@ export function FriendLinkListItem({
               onUpdateState(friendLink.id, 'APPROVED')
             }}
           >
-            <Check className="size-4" />
+            <Check aria-hidden className="size-4" />
             通过
           </Button>
           <Button
@@ -111,7 +111,7 @@ export function FriendLinkListItem({
               onUpdateState(friendLink.id, 'PENDING')
             }}
           >
-            <RefreshCcw className="size-4" />
+            <Clock aria-hidden className="size-4" />
             待审
           </Button>
           <Button
@@ -124,7 +124,7 @@ export function FriendLinkListItem({
               onUpdateState(friendLink.id, 'REJECTED')
             }}
           >
-            <X className="size-4" />
+            <X aria-hidden className="size-4" />
             拒绝
           </Button>
           <Button
@@ -137,7 +137,7 @@ export function FriendLinkListItem({
               onDeleteClick(friendLink)
             }}
           >
-            <Trash2 className="size-4" />
+            <Trash2 aria-hidden className="size-4" />
             删除
           </Button>
         </div>

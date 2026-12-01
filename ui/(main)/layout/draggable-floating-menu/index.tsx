@@ -1,6 +1,5 @@
 'use client'
 
-import { Plus } from 'lucide-react'
 import { type HTMLMotionProps, motion } from 'motion/react'
 import {
   type KeyboardEvent as ReactKeyboardEvent,
@@ -13,6 +12,7 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { Plus } from 'reicon-react'
 import { playTap } from '@/lib/core/sound/bencho-sounds'
 import { cn } from '@/lib/utils/common/shadcn'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
@@ -297,6 +297,7 @@ export function DraggableFloatingMenu({
             )}
           >
             <Plus
+              aria-hidden
               className={cn(
                 'size-6 transition-transform duration-420 ease-[cubic-bezier(0.24,1.34,0.38,1)] motion-reduce:transition-none',
                 isOpen && 'rotate-135',

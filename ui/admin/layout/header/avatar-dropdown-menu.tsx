@@ -2,10 +2,10 @@
 
 import type { ComponentProps, FC } from 'react'
 import type { Address } from 'viem'
-import { LogOut } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { Logout } from 'reicon-react'
 import { signOut, useSession } from '@/lib/core/auth/client'
 import { isWalletLoggedIn } from '@/lib/core/auth/utils'
 import { cn } from '@/lib/utils/common/shadcn'
@@ -178,7 +178,7 @@ export const AvatarDropdownMenu: FC<ComponentProps<typeof DropdownMenu>> = props
             push('/')
           }}
         >
-          <LogOut />
+          <Logout aria-hidden />
           退出登录
         </DropdownMenuItem>
       </DropdownMenuContent>

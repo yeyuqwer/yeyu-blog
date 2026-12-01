@@ -4,7 +4,7 @@
 
 import * as React from 'react'
 
-import { Check, ChevronDown, X } from 'lucide-react'
+import { Check, ChevronDown, X } from 'reicon-react'
 
 // 源代码来自：https://github.com/shadcn-ui/ui/issues/927#issuecomment-1788084995
 // 根据自己需要做了部分修改
@@ -96,17 +96,18 @@ export const Combobox = React.forwardRef(
 
     return (
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          render={
-            <Button
-              role="combobox"
-              variant="outline"
-              aria-controls={listId}
-              aria-expanded={open}
-              className="inline-flex size-full justify-between whitespace-normal hover:bg-secondary/20 active:scale-100"
-            />
-          }
-        >
+        <div className="flex w-full items-center gap-1">
+          <PopoverTrigger
+            render={
+              <Button
+                role="combobox"
+                variant="outline"
+                aria-controls={listId}
+                aria-expanded={open}
+                className="inline-flex min-w-0 flex-1 justify-between whitespace-normal hover:bg-secondary/20 active:scale-100"
+              />
+            }
+          >
             <div
               className={cn(
                 'w-full text-left font-normal text-muted-foreground flex flex-row flex-wrap gap-x-2 gap-y-1',
@@ -134,29 +135,27 @@ export const Combobox = React.forwardRef(
               {(!props.value || props.value.length === 0) &&
                 (props.selectPlaceholder ?? 'Select an option')}
             </div>
-            <div className="flex h-full shrink-0 items-center">
-              {/* 多选时，显示清除全部按钮 */}
-              {props.multiple && (
-                <X
-                  className={cn(
-                    'ml-2 size-4 opacity-50 hover:opacity-80 transition-opacity',
-                  )}
-                  onClick={e => {
-                    props.onValueChange?.([])
-
-                    // 阻止冒泡，防止触发外层按钮的点击事件
-                    e.stopPropagation()
-                  }}
-                />
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                'ml-2 size-4 shrink-0 opacity-50 transition-transform motion-reduce:transition-none',
+                open && 'rotate-180',
               )}
-              <ChevronDown
-                className={cn(
-                  'ml-2 size-4 shrink-0 rotate-0 opacity-50 transition-transform motion-reduce:transition-none',
-                  open && 'rotate-180',
-                )}
-              />
-            </div>
-        </PopoverTrigger>
+            />
+          </PopoverTrigger>
+          {props.multiple && props.clearable && (
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label="清除全部选项"
+              disabled={!props.value?.length}
+              onClick={() => props.onValueChange?.([])}
+            >
+              <X aria-hidden className="size-4" />
+            </Button>
+          )}
+        </div>
         <PopoverContent align="start" className="p-0">
           <Command shouldFilter={false}>
             <CommandInput
@@ -194,6 +193,7 @@ export const Combobox = React.forwardRef(
                         }}
                       >
                         <Check
+                          aria-hidden
                           className={cn(
                             'mr-2 text-base opacity-0',
                             !props.multiple &&

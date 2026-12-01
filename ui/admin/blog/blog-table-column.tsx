@@ -3,7 +3,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import type { BlogListItem } from '@/lib/api/blog/type'
 import type { dataTableFeatures } from '@/ui/admin/components/table/data-table-features'
-import { ArrowDown, ArrowUp, CalendarDays, Eye, TagIcon, TypeIcon, Wrench } from 'lucide-react'
+import { ArrowDown, ArrowUp, CalendarDays, Eye, MoreH, Tag, Text } from 'reicon-react'
 import { prettyDateTime } from '@/lib/utils/common/time'
 import TagItemBadge from '@/ui/components/shared/tag-item-badge'
 import { Button } from '@/ui/shadcn/button'
@@ -16,7 +16,7 @@ export const columns: ColumnDef<typeof dataTableFeatures, BlogListItem>[] = [
     header: () => {
       return (
         <span className="flex items-center gap-1">
-          <TypeIcon className="size-4" />
+          <Text aria-hidden className="size-4" />
           标题
         </span>
       )
@@ -27,7 +27,7 @@ export const columns: ColumnDef<typeof dataTableFeatures, BlogListItem>[] = [
     header: () => {
       return (
         <span className="flex items-center gap-1">
-          <TagIcon className="size-4" />
+          <Tag aria-hidden className="size-4" />
           标签
         </span>
       )
@@ -55,7 +55,7 @@ export const columns: ColumnDef<typeof dataTableFeatures, BlogListItem>[] = [
     header: () => {
       return (
         <span className="flex items-center gap-1">
-          <Eye className="size-4" />
+          <Eye aria-hidden className="size-4" />
           是否发布
         </span>
       )
@@ -80,9 +80,13 @@ export const columns: ColumnDef<typeof dataTableFeatures, BlogListItem>[] = [
             column.toggleSorting(column.getIsSorted() === 'asc')
           }}
         >
-          <CalendarDays className="size-4" />
+          <CalendarDays aria-hidden className="size-4" />
           创建时间
-          {sorted === 'asc' ? <ArrowUp /> : sorted === 'desc' ? <ArrowDown /> : null}
+          {sorted === 'asc' ? (
+            <ArrowUp aria-hidden />
+          ) : sorted === 'desc' ? (
+            <ArrowDown aria-hidden />
+          ) : null}
         </Button>
       )
     },
@@ -96,7 +100,7 @@ export const columns: ColumnDef<typeof dataTableFeatures, BlogListItem>[] = [
     header: () => {
       return (
         <span className="flex items-center gap-1">
-          <Wrench className="size-4" />
+          <MoreH aria-hidden className="size-4" />
           操作
         </span>
       )

@@ -1,7 +1,7 @@
 import type { CommentCardView } from './type'
-import { Trash2 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { type RefObject, useEffect, useRef } from 'react'
+import { Trash2 } from 'reicon-react'
 import { useCommentCardStore } from '@/store/use-comment-card-store'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'

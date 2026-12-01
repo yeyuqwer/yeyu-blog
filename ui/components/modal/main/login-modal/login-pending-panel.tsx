@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react'
+import { Loader } from 'reicon-react'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'
 
@@ -10,7 +10,7 @@ export const LoginPendingPanel = () => {
       role="status"
       className="motion-safe:animate-entry-text flex min-h-24 flex-col items-center justify-center gap-3 py-4 [animation-duration:200ms]"
     >
-      <LoaderCircle
+      <Loader
         aria-hidden
         className="size-6 text-zinc-500 motion-safe:animate-spin dark:text-zinc-400"
       />

@@ -1,7 +1,7 @@
 import type { AdminCommentRecord } from '@/lib/api/comment/get-admin-comments'
 import type { CommentState } from '@/lib/api/comment/type'
-import { Check, RefreshCcw, Trash2, X } from 'lucide-react'
 import Link from 'next/link'
+import { Check, Clock, Trash2, Undo, X } from 'reicon-react'
 import { prettyDateTime } from '@/lib/utils/common/time'
 import { Badge } from '@/ui/shadcn/badge'
 import { Button } from '@/ui/shadcn/button'
@@ -38,7 +38,7 @@ function CommentManagerListItemActions({
             onRestore(comment.id)
           }}
         >
-          <RefreshCcw className="size-4" />
+          <Undo aria-hidden className="size-4" />
           恢复
         </Button>
       </div>
@@ -57,7 +57,7 @@ function CommentManagerListItemActions({
           onUpdateState(comment.id, 'APPROVED')
         }}
       >
-        <Check className="size-4" />
+        <Check aria-hidden className="size-4" />
         通过
       </Button>
       <Button
@@ -70,7 +70,7 @@ function CommentManagerListItemActions({
           onUpdateState(comment.id, 'PENDING')
         }}
       >
-        <RefreshCcw className="size-4" />
+        <Clock aria-hidden className="size-4" />
         待审
       </Button>
       <Button
@@ -83,7 +83,7 @@ function CommentManagerListItemActions({
           onUpdateState(comment.id, 'REJECTED')
         }}
       >
-        <X className="size-4" />
+        <X aria-hidden className="size-4" />
         拒绝
       </Button>
       <Button
@@ -96,7 +96,7 @@ function CommentManagerListItemActions({
           onDeleteClick(comment)
         }}
       >
-        <Trash2 className="size-4" />
+        <Trash2 aria-hidden className="size-4" />
         删除
       </Button>
     </div>

@@ -10,7 +10,6 @@
     "cssVariables": true,
     "prefix": ""
   },
-  "iconLibrary": "lucide",
   "aliases": {
     "components": "@/ui/shadcn",
     "utils": "@/lib/utils/common/shadcn",

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { AnglesLeft, AnglesRight, ChevronLeft, ChevronRight } from 'reicon-react'
 import { Button } from '@/ui/shadcn/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/shadcn/select'
 
@@ -51,7 +51,7 @@ export function DataTablePagination({
             disabled={!canPreviousPage}
           >
             <span className="sr-only">首页</span>
-            <ChevronsLeft />
+            <AnglesLeft aria-hidden />
           </Button>
           <Button
             variant="outline"
@@ -60,7 +60,7 @@ export function DataTablePagination({
             disabled={!canPreviousPage}
           >
             <span className="sr-only">上一页</span>
-            <ChevronLeft />
+            <ChevronLeft aria-hidden />
           </Button>
           <Button
             variant="outline"
@@ -69,7 +69,7 @@ export function DataTablePagination({
             disabled={!canNextPage}
           >
             <span className="sr-only">下一页</span>
-            <ChevronRight />
+            <ChevronRight aria-hidden />
           </Button>
           <Button
             variant="outline"
@@ -78,7 +78,7 @@ export function DataTablePagination({
             disabled={!canNextPage}
           >
             <span className="sr-only">最后一页</span>
-            <ChevronsRight />
+            <AnglesRight aria-hidden />
           </Button>
         </div>
       </div>

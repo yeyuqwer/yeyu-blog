@@ -1,7 +1,7 @@
 'use client'
 
-import { RotateCcw } from 'lucide-react'
 import { useId } from 'react'
+import { RotateLeft } from 'reicon-react'
 import {
   useCloudSpeed,
   useIsCloudAnimationRunning,
@@ -135,7 +135,7 @@ export function SkyBackgroundControls() {
         className="focus-visible:outline-theme-ring flex min-h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/35 bg-white/20 text-[11px] text-zinc-600 transition-colors hover:bg-white/40 hover:text-zinc-900 focus-visible:outline-2 motion-reduce:transition-none dark:border-white/10 dark:bg-white/5 dark:text-white/65 dark:hover:bg-white/10 dark:hover:text-white"
         onClick={resetSkyBackground}
       >
-        <RotateCcw aria-hidden className="size-3" />
+        <RotateLeft aria-hidden className="size-3" />
         <LanguageText>{translations.common.resetSkyBackground}</LanguageText>
       </button>
     </div>

@@ -1,5 +1,5 @@
 import type { FriendLinkStateFilter } from './types'
-import { Search } from 'lucide-react'
+import { Search } from 'reicon-react'
 import { Button } from '@/ui/shadcn/button'
 import { Input } from '@/ui/shadcn/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/ui/shadcn/select'
@@ -52,7 +52,7 @@ export function FriendLinkFilters({
       </Select>
 
       <Button type="button" variant="secondary" className="cursor-pointer" onClick={onApplyFilters}>
-        <Search className="size-4" />
+        <Search aria-hidden className="size-4" />
         搜索
       </Button>
     </header>

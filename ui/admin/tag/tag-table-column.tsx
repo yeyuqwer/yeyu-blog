@@ -3,7 +3,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import type { WithCountTagDTO } from '@/lib/api/tag/type'
 import type { dataTableFeatures } from '@/ui/admin/components/table/data-table-features'
-import { ArrowDown, ArrowUp, FileText, TypeIcon, Wrench } from 'lucide-react'
+import { ArrowDown, ArrowUp, FileText, MoreH, Text } from 'reicon-react'
 import TagItemBadge from '@/ui/components/shared/tag-item-badge'
 import { Button } from '@/ui/shadcn/button'
 import ActionButtons from './action-buttons'
@@ -15,7 +15,7 @@ export const columns: ColumnDef<typeof dataTableFeatures, WithCountTagDTO>[] = [
     header: () => {
       return (
         <span className="flex items-center gap-1">
-          <TypeIcon className="size-4" />
+          <Text aria-hidden className="size-4" />
           标签名
         </span>
       )
@@ -36,9 +36,13 @@ export const columns: ColumnDef<typeof dataTableFeatures, WithCountTagDTO>[] = [
           className="cursor-pointer"
           onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
         >
-          <FileText className="size-4" />
+          <FileText aria-hidden className="size-4" />
           关联文章数量
-          {sorted === 'asc' ? <ArrowUp /> : sorted === 'desc' ? <ArrowDown /> : null}
+          {sorted === 'asc' ? (
+            <ArrowUp aria-hidden />
+          ) : sorted === 'desc' ? (
+            <ArrowDown aria-hidden />
+          ) : null}
         </Button>
       )
     },
@@ -56,7 +60,7 @@ export const columns: ColumnDef<typeof dataTableFeatures, WithCountTagDTO>[] = [
     header: () => {
       return (
         <span className="flex items-center gap-1">
-          <Wrench className="size-4" />
+          <MoreH aria-hidden className="size-4" />
           操作
         </span>
       )

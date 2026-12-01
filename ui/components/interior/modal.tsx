@@ -1,9 +1,9 @@
 'use client'
 
-import { X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { X } from 'reicon-react'
 import { useIsHydrated } from '@/hooks/common/use-is-hydrated'
 import { cn } from '@/lib/utils/common/shadcn'
 

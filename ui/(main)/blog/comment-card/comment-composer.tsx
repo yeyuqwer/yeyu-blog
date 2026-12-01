@@ -1,6 +1,6 @@
-import { CornerUpLeft, LoaderCircle } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useId, useState } from 'react'
+import { Loader, Reply } from 'reicon-react'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'
 import { Button } from '@/ui/shadcn/button'
@@ -47,7 +47,7 @@ export function CommentComposer({
     >
       {title != null ? (
         <div className="mb-2 flex items-center gap-2 text-sm font-medium text-black/70 dark:text-white/70">
-          <CornerUpLeft className="size-3.5 text-black/70 dark:text-white/70" />
+          <Reply aria-hidden className="size-3.5 text-black/70 dark:text-white/70" />
           <LanguageText>{title}</LanguageText>
         </div>
       ) : null}
@@ -109,9 +109,7 @@ export function CommentComposer({
               disabled={trimmedContent.length === 0 || inputExceeded || isSubmitting}
               onClick={onSubmit}
             >
-              {isSubmitting && (
-                <LoaderCircle aria-hidden className="size-3.5 motion-safe:animate-spin" />
-              )}
+              {isSubmitting && <Loader aria-hidden className="size-3.5 motion-safe:animate-spin" />}
               <LanguageText>
                 {isSubmitting ? translations.common.pending : submitLabel}
               </LanguageText>

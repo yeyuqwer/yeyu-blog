@@ -1,8 +1,8 @@
 import type { Dispatch, SetStateAction } from 'react'
 import type { useInjectedWalletConnection } from '@/hooks/web3/use-injected-wallet'
 import type { InjectedWallet, InjectedWalletProvider } from '@/lib/core/web3/injected-wallet'
-import { Wallet2 } from 'lucide-react'
 import Image from 'next/image'
+import { Wallet2 } from 'reicon-react'
 import { getAddress } from 'viem'
 import { createSiweMessage } from 'viem/siwe'
 import { authClient, useSession } from '@/lib/core/auth/client'
@@ -108,7 +108,7 @@ export const WalletLoginPanel = ({
               unoptimized
             />
           ) : (
-            <Wallet2 className="size-5 shrink-0" />
+            <Wallet2 aria-hidden className="size-5 shrink-0" />
           )}
           <span className="truncate">{wallet.name}</span>
         </ModalActionButton>

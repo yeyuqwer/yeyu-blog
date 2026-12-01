@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from 'react'
 import type { CommentCardView } from './type'
-import { ArrowDownNarrowWide, ArrowUpNarrowWide } from 'lucide-react'
+import { ListArrowDown, ListArrowUp } from 'reicon-react'
 import { cn } from '@/lib/utils/common/shadcn'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'
@@ -49,7 +49,7 @@ export default function CommentCard({
     onLoginClick: openLoginModal,
   }
   const nextSortOrder = sortOrder === 'asc' ? 'desc' : 'asc'
-  const SortIcon = sortOrder === 'asc' ? ArrowUpNarrowWide : ArrowDownNarrowWide
+  const SortIcon = sortOrder === 'asc' ? ListArrowUp : ListArrowDown
 
   return (
     <section className={cn('py-8 sm:py-10', className)}>

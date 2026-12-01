@@ -1,5 +1,5 @@
-import { Edit2, Eye, Trash } from 'lucide-react'
 import Link from 'next/link'
+import { Edit2, Eye, Trash2 } from 'reicon-react'
 import { cn } from '@/lib/utils/common/shadcn'
 import { useModalActions } from '@/store/use-modal-store'
 import { Button, buttonVariants } from '@/ui/shadcn/button'
@@ -19,21 +19,24 @@ export default function ActionButtons({
     <section className="flex items-center gap-1">
       <Link
         href={`/blog/${slug}`}
+        aria-label={`预览文章：${title}`}
         className={cn(buttonVariants({ variant: 'outline', className: 'size-8' }))}
         target="_blank"
       >
-        <Eye className="size-4" />
+        <Eye aria-hidden className="size-4" />
       </Link>
 
       <Link
         href={`blog/edit/${slug}`}
+        aria-label={`编辑文章：${title}`}
         className={cn(buttonVariants({ variant: 'outline', className: 'size-8' }))}
       >
-        <Edit2 className="size-4" />
+        <Edit2 aria-hidden className="size-4" />
       </Link>
 
       <Button
         variant="outline"
+        aria-label={`删除文章：${title}`}
         className="size-8 text-red-600"
         onClick={() =>
           setModalOpen('deleteArticleModal', {
@@ -42,7 +45,7 @@ export default function ActionButtons({
           })
         }
       >
-        <Trash className="size-4" />
+        <Trash2 aria-hidden className="size-4" />
       </Button>
     </section>
   )

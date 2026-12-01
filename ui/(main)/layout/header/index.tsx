@@ -1,8 +1,8 @@
 'use client'
 
-import { Languages } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { Language } from 'reicon-react'
 import { getRoutePathname } from '@/lib/i18n/get-route-pathname'
 import { cn } from '@/lib/utils/common/shadcn'
 import { HandwritingWordmark } from '@/ui/(main)/layout/header/handwriting-wordmark'
@@ -83,7 +83,7 @@ export default function Header() {
                   )}
                 >
                   {isLanguageRoute && (
-                    <Languages aria-hidden="true" className="size-3.5 shrink-0 sm:size-4" />
+                    <Language aria-hidden="true" className="size-3.5 shrink-0 sm:size-4" />
                   )}
                   <span aria-hidden="true" className="leading-[1.25] whitespace-nowrap">
                     <LanguageText>{translations.header.routes[route.pathName]}</LanguageText>

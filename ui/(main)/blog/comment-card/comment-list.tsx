@@ -1,5 +1,5 @@
 import type { CommentCardView, CommentTreeNode } from './type'
-import { LoaderCircle } from 'lucide-react'
+import { Loader } from 'reicon-react'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'
 import { CommentThreadItem } from './comment-thread-item'
@@ -22,7 +22,7 @@ export function CommentList({
         aria-label={translations.common.pending}
         className="flex min-h-24 items-center justify-center text-black/40 dark:text-white/40"
       >
-        <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" />
+        <Loader aria-hidden className="size-4 motion-safe:animate-spin" />
       </div>
     )
   }

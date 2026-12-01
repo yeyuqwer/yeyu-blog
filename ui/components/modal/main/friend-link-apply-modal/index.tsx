@@ -2,9 +2,9 @@
 
 import type { SyntheticEvent } from 'react'
 import type { CreateFriendLinkParams } from '@/lib/api/friend-link/create-friend-link'
-import { LoaderCircle, Send } from 'lucide-react'
 import { LayoutGroup } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { Loader, Send } from 'reicon-react'
 import { useFriendLinkMutation } from '@/hooks/api/friend-link/use-friend-link-mutation'
 import { useModalActions, useModalType } from '@/store/use-modal-store'
 import { Modal } from '@/ui/components/interior/modal'
@@ -151,7 +151,7 @@ const FriendLinkApplyModalContent = () => {
               className="h-9 cursor-pointer rounded-lg bg-black px-3 text-white shadow-none hover:bg-zinc-800 hover:text-white focus-visible:border-black focus-visible:ring-black/25 disabled:cursor-not-allowed dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:hover:text-black dark:focus-visible:border-white dark:focus-visible:ring-white/35"
             >
               {isSubmitting ? (
-                <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" />
+                <Loader aria-hidden className="size-4 motion-safe:animate-spin" />
               ) : (
                 <Send aria-hidden className="size-4" />
               )}

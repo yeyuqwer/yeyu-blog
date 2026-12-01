@@ -2,9 +2,9 @@
 
 import type { Ref, SyntheticEvent } from 'react'
 import type { friendLinkApplyFields } from './constant'
-import { CircleAlert } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { AlertCircle } from 'reicon-react'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
 import { LanguageText } from '@/ui/components/shared/language-text'
 import { Input } from '@/ui/shadcn/input'
@@ -118,7 +118,7 @@ export function FriendLinkFormField({
               exit={{ opacity: 0 }}
               transition={reducedMotion ? { duration: 0 } : validationTransition}
             >
-              <CircleAlert aria-hidden className="mt-0.5 size-3 shrink-0" />
+              <AlertCircle aria-hidden className="mt-0.5 size-3 shrink-0" />
               {validation.message}
             </motion.p>
           )}

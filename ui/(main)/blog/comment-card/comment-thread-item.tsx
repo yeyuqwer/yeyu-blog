@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { CommentCardView, CommentTreeNode } from './type'
-import { CornerUpLeft } from 'lucide-react'
 import { useLayoutEffect, useRef } from 'react'
+import { Reply } from 'reicon-react'
 import { prettyDateTime, toRelativeDate } from '@/lib/utils/common/time'
 import { useCommentCardActions, useCommentCardStore } from '@/store/use-comment-card-store'
 import { useTranslations } from '@/ui/components/provider/main/language-provider'
@@ -93,7 +93,7 @@ function CommentHeader({
 
         {parentDisplayName != null ? (
           <div className="mt-1 flex items-center gap-1 text-[11px] text-black/50 dark:text-white/50">
-            <CornerUpLeft aria-hidden className="size-3 shrink-0" />
+            <Reply aria-hidden className="size-3 shrink-0" />
             <LanguageText>{translations.comments.replyTo(parentDisplayName)}</LanguageText>
           </div>
         ) : null}
@@ -123,7 +123,7 @@ function CommentHeader({
               toggleReply(comment.id)
             }}
           >
-            <CornerUpLeft aria-hidden className="size-3.5" />
+            <Reply aria-hidden className="size-3.5" />
           </Button>
         </div>
       ) : null}

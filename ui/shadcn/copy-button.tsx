@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy } from 'reicon-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@/lib/utils/common/shadcn';
 
@@ -136,7 +136,7 @@ function CopyButton({
             transition={{ duration: 0.16, ease: 'easeOut' }}
             className="inline-flex items-center justify-center"
           >
-            <Check />
+            <Check aria-hidden />
           </motion.span>
         ) : (
           <motion.span
@@ -147,7 +147,7 @@ function CopyButton({
             transition={{ duration: 0.16, ease: 'easeOut' }}
             className="inline-flex items-center justify-center"
           >
-            <Copy />
+            <Copy aria-hidden />
           </motion.span>
         )}
       </AnimatePresence>
