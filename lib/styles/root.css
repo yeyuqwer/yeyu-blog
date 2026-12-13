@@ -2,6 +2,10 @@
   text-autospace: normal;
 }
 
+@utility corner-squircle {
+  corner-shape: squircle;
+}
+
 ::selection {
   background-color: color-mix(in srgb, var(--theme-accent) 32%, transparent);
 }

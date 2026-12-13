@@ -55,8 +55,8 @@ export function CommentComposer({
         layout={reducedMotion ? false : 'size'}
         layoutDependency={isExpanded}
         transition={resizeTransition}
-        style={{ height: isExpanded ? 160 : 112, borderRadius: 20 }}
-        className="flex flex-col overflow-hidden border border-black/12 bg-white/80 transition-[border-color,box-shadow] duration-160 focus-within:border-black/35 focus-within:shadow-[0_0_0_1px_rgba(0,0,0,0.04)] motion-reduce:transition-none dark:border-white/12 dark:bg-white/[0.035] dark:focus-within:border-white/35 dark:focus-within:shadow-none"
+        style={{ height: isExpanded ? 160 : 112, borderRadius: 28 }}
+        className="corner-squircle flex flex-col overflow-hidden border border-black/12 bg-white/80 transition-[border-color,box-shadow] duration-160 focus-within:border-black/35 focus-within:shadow-[0_0_0_1px_rgba(0,0,0,0.04)] motion-reduce:transition-none dark:border-white/12 dark:bg-white/[0.035] dark:focus-within:border-white/35 dark:focus-within:shadow-none"
       >
         <MotionTextarea
           layout={reducedMotion ? false : 'position'}
@@ -97,7 +97,7 @@ export function CommentComposer({
                 variant="ghost"
                 onClick={onCancel}
                 disabled={isSubmitting}
-                className="h-8 rounded-xl px-3 text-xs text-black/55 transition-[background-color,color,scale] duration-200 hover:bg-black/5 hover:text-black motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:text-white/55 dark:hover:bg-white/5 dark:hover:text-white"
+                className="corner-squircle h-8 cursor-pointer rounded-xl px-3 text-xs text-black/55 transition-[background-color,color,scale] duration-200 hover:bg-black/5 hover:text-black motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:text-white/55 dark:hover:bg-white/5 dark:hover:text-white"
               >
                 <LanguageText>{translations.common.cancel}</LanguageText>
               </Button>
@@ -105,7 +105,7 @@ export function CommentComposer({
             <Button
               type="button"
               variant="ghost"
-              className="h-8 shrink-0 rounded-xl border border-black/8 bg-black/6 px-4 text-xs text-black/85 shadow-none transition-[background-color,color,scale] duration-200 hover:bg-black/10 hover:text-black focus-visible:ring-black/15 disabled:cursor-not-allowed disabled:text-black/35 disabled:opacity-100 motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:border-white/8 dark:bg-white/8 dark:text-white/85 dark:hover:bg-white/12 dark:hover:text-white dark:focus-visible:ring-white/20 dark:disabled:text-white/35"
+              className="corner-squircle h-8 shrink-0 cursor-pointer rounded-xl border border-black/8 bg-black/6 px-4 text-xs text-black/85 shadow-none transition-[background-color,color,scale] duration-200 hover:bg-black/10 hover:text-black focus-visible:ring-black/15 disabled:cursor-not-allowed disabled:text-black/35 disabled:opacity-100 motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:border-white/8 dark:bg-white/8 dark:text-white/85 dark:hover:bg-white/12 dark:hover:text-white dark:focus-visible:ring-white/20 dark:disabled:text-white/35"
               disabled={trimmedContent.length === 0 || inputExceeded || isSubmitting}
               onClick={onSubmit}
             >

@@ -12,10 +12,10 @@ export function FriendBlueprint({
   return (
     <div
       aria-hidden
-      className="motion-safe:animate-blueprint-plan pointer-events-none absolute inset-0 z-10 hidden rounded-xl [animation-delay:var(--viewport-reveal-delay)] motion-safe:block motion-safe:group-data-[reveal-pending]/viewport-reveal:animate-none"
+      className="motion-safe:animate-blueprint-plan pointer-events-none absolute inset-0 z-10 hidden [animation-delay:var(--viewport-reveal-delay)] motion-safe:block motion-safe:group-data-[reveal-pending]/viewport-reveal:animate-none"
     >
       <div className="absolute -inset-4 bg-[radial-gradient(circle,var(--theme-primary)_0.65px,transparent_0.8px)] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)] bg-size-[12px_12px] opacity-20" />
-      <div className="border-theme-primary/35 absolute inset-0 rounded-xl border border-dashed" />
+      <div className="corner-squircle border-theme-primary/35 absolute inset-0 rounded-3xl border border-dashed" />
       <div className="border-theme-primary/20 absolute -inset-x-2 inset-y-0 border-y border-dashed" />
       <div className="border-theme-primary/20 absolute inset-x-0 -inset-y-2 border-x border-dashed" />
 

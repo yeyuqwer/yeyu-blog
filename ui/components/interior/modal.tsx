@@ -392,7 +392,7 @@ export function Modal({
             variants={variants.panel}
             style={{ maxWidth, maxHeight }}
             className={cn(
-              'text-foreground relative flex w-full flex-col overflow-hidden rounded-[14px] border border-stone-200 bg-white shadow-[0_28px_56px_-24px_rgba(24,22,20,0.45)] outline-none dark:border-white/[0.16] dark:bg-[#1D1D1A]',
+              'text-foreground corner-squircle relative flex w-full flex-col overflow-hidden rounded-4xl border border-stone-200 bg-white shadow-[0_28px_56px_-24px_rgba(24,22,20,0.45)] outline-none dark:border-white/[0.16] dark:bg-[#1D1D1A]',
               className,
             )}
           >
@@ -425,7 +425,7 @@ export function Modal({
                   type="button"
                   onClick={onClose}
                   aria-label={closeLabel}
-                  className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:text-foreground absolute top-3 right-3 grid size-7 place-items-center rounded-[7px] transition-colors duration-150 outline-none focus-visible:bg-[#4568FF]/[0.06] focus-visible:shadow-[inset_0_0_0_1px_#4568FF] dark:hover:bg-white/10 dark:focus-visible:bg-[#93B0FF]/[0.1] dark:focus-visible:shadow-[inset_0_0_0_1px_#93B0FF]"
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:text-foreground corner-squircle absolute top-3 right-3 grid size-7 cursor-pointer place-items-center rounded-xl transition-colors duration-150 outline-none focus-visible:bg-[#4568FF]/[0.06] focus-visible:shadow-[inset_0_0_0_1px_#4568FF] dark:hover:bg-white/10 dark:focus-visible:bg-[#93B0FF]/[0.1] dark:focus-visible:shadow-[inset_0_0_0_1px_#93B0FF]"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>

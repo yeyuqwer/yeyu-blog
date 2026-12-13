@@ -79,7 +79,7 @@ export default function CommentCard({
           {total != null && total > 1 ? (
             <button
               type="button"
-              className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[11px] text-black/55 transition-colors hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none motion-reduce:transition-none dark:text-white/55 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white/20"
+              className="corner-squircle inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-xl px-2 text-[11px] text-black/55 transition-colors hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none motion-reduce:transition-none dark:text-white/55 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white/20"
               aria-label={translations.comments.switchSortOrder[nextSortOrder]}
               onClick={() => {
                 setSortOrder(nextSortOrder)

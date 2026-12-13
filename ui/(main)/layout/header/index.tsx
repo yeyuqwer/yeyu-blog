@@ -68,7 +68,7 @@ export default function Header() {
                 disabledReason={isLanguageRoute && unavailable ? '暂无英文版' : undefined}
                 onButtonClick={isLanguageRoute ? toggleLanguage : undefined}
                 className={cn(
-                  'flex h-full min-w-0 items-center justify-center text-xs leading-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:text-lg',
+                  'corner-squircle flex h-full min-w-0 items-center justify-center rounded-2xl text-xs leading-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:text-lg',
                   waveLinkTriggerClassName,
                   route.type === 'button' && 'cursor-pointer',
                   isActive ? 'font-bold text-white' : 'font-normal text-white/90 hover:text-white',

@@ -74,7 +74,7 @@ export function FriendLinkFormField({
     >
       <div
         ref={controlRef}
-        className="motion-safe:animate-entry-text relative rounded-lg bg-white [animation-duration:300ms] dark:bg-zinc-950"
+        className="motion-safe:animate-entry-text corner-squircle relative rounded-2xl bg-white [animation-duration:300ms] dark:bg-zinc-950"
         style={{ animationDelay: `${index * 35}ms` }}
       >
         <Input
@@ -96,7 +96,7 @@ export function FriendLinkFormField({
               updateValidation(event.currentTarget)
             }
           }}
-          className="peer focus-visible:border-theme-primary/60 focus-visible:ring-theme-primary/10 h-11 rounded-lg border-black/15 bg-transparent text-base shadow-none transition-[border-color,box-shadow] duration-200 placeholder:text-transparent focus:placeholder:text-zinc-400 focus-visible:ring-2 aria-invalid:border-red-500 aria-invalid:ring-0 motion-reduce:transition-none md:text-sm dark:border-white/20 dark:bg-transparent dark:focus:placeholder:text-zinc-500 dark:aria-invalid:border-red-400 dark:aria-invalid:ring-0"
+          className="peer focus-visible:border-theme-primary/60 focus-visible:ring-theme-primary/10 corner-squircle h-11 rounded-[inherit] border-black/15 bg-transparent text-base shadow-none transition-[border-color,box-shadow] duration-200 placeholder:text-transparent focus:placeholder:text-zinc-400 focus-visible:ring-2 aria-invalid:border-red-500 aria-invalid:ring-0 motion-reduce:transition-none md:text-sm dark:border-white/20 dark:bg-transparent dark:focus:placeholder:text-zinc-500 dark:aria-invalid:border-red-400 dark:aria-invalid:ring-0"
         />
         <label
           htmlFor={fieldId}

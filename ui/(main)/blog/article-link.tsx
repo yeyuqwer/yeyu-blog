@@ -31,13 +31,16 @@ export const ArticleLink = ({
       )}
     >
       <h2
-        className={cn(waveLinkUnderlineClassName, 'after:bg-theme-primary min-w-0 pb-1 leading-6')}
+        className={cn(
+          waveLinkUnderlineClassName,
+          'after:bg-theme-primary flex min-w-0 items-baseline pb-1 leading-6',
+        )}
       >
-        <span lang={contentLanguage === 'zh' ? 'zh-CN' : 'en'} className="wrap-anywhere">
+        <span lang={contentLanguage === 'zh' ? 'zh-CN' : 'en'} className="truncate">
           {title}
         </span>
         {language === 'en' && contentLanguage === 'zh' && (
-          <span className="text-muted-foreground ml-2 inline-block text-xs">Chinese original</span>
+          <span className="text-muted-foreground ml-2 shrink-0 text-xs">Chinese original</span>
         )}
       </h2>
       <time className="group-hover/wave-link:text-theme-primary shrink-0 text-sm text-zinc-400 transition-colors duration-200 motion-reduce:transition-none dark:group-hover/wave-link:text-white">

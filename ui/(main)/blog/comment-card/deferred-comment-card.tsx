@@ -43,7 +43,7 @@ export default function DeferredCommentCard({ articleId }: { articleId: number }
     <div id="comments" ref={rootRef} className="mb-4 min-h-[16rem] scroll-mt-20">
       {LoadedCommentCard == null ? (
         <div aria-hidden="true" className="py-8 sm:py-10">
-          <div className="h-8 w-28 animate-pulse rounded-lg bg-black/8 motion-reduce:animate-none dark:bg-white/10" />
+          <div className="corner-squircle h-8 w-28 animate-pulse rounded-xl bg-black/8 motion-reduce:animate-none dark:bg-white/10" />
           <div className="mt-6 space-y-3">
             <div className="h-3 w-full animate-pulse rounded-full bg-black/8 motion-reduce:animate-none dark:bg-white/10" />
             <div className="h-3 w-11/12 animate-pulse rounded-full bg-black/8 motion-reduce:animate-none dark:bg-white/10" />

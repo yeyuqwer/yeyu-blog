@@ -74,7 +74,10 @@
 }
 
 .site-whiteboard {
-  border: clamp(4px, 0.55vw, 8px) solid rgb(255 255 255 / 0.42);
+  --frame-border: clamp(4px, 0.55vw, 8px);
+  --frame-radius: 2rem;
+  border: var(--frame-border) solid rgb(255 255 255 / 0.42);
+  border-radius: var(--frame-radius);
   background: rgb(252 254 255 / 0.9);
   background-clip: padding-box;
   box-shadow:
@@ -86,6 +89,11 @@
     background-color 300ms ease,
     border-color 300ms ease,
     box-shadow 300ms ease;
+}
+
+.site-whiteboard > [data-main-scroll-overlay] {
+  border-radius: calc(var(--frame-radius) - var(--frame-border));
+  corner-shape: inherit;
 }
 
 .dark .site-whiteboard {

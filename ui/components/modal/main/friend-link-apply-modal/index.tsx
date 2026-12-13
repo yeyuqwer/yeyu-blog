@@ -98,7 +98,7 @@ const FriendLinkApplyModalContent = () => {
             type="button"
             variant="outline"
             data-copied={isCopied ? 'true' : undefined}
-            className="group/copy h-9 cursor-pointer rounded-lg border-black/10 bg-black/[0.03] px-3 text-zinc-700 shadow-none hover:border-black/20 hover:bg-black/[0.06] hover:text-black dark:border-white/12 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:bg-white/[0.12] dark:hover:text-white"
+            className="group/copy h-9 border-black/10 bg-black/[0.03] px-3 text-zinc-700 shadow-none hover:border-black/20 hover:bg-black/[0.06] hover:text-black dark:border-white/12 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:bg-white/[0.12] dark:hover:text-white"
             onClick={() => {
               void handleCopySiteInfo()
             }}
@@ -138,7 +138,7 @@ const FriendLinkApplyModalContent = () => {
             <ModalActionButton
               type="button"
               variant="outline"
-              className="h-9 cursor-pointer rounded-lg border-black/10 bg-black/[0.03] px-3 text-zinc-700 shadow-none hover:border-black/20 hover:bg-black/[0.06] hover:text-black dark:border-white/12 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:bg-white/[0.12] dark:hover:text-white"
+              className="h-9 border-black/10 bg-black/[0.03] px-3 text-zinc-700 shadow-none hover:border-black/20 hover:bg-black/[0.06] hover:text-black dark:border-white/12 dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:bg-white/[0.12] dark:hover:text-white"
               onClick={closeModal}
             >
               <LanguageText>{translations.friendLinkApplyModal.cancel}</LanguageText>
@@ -148,7 +148,7 @@ const FriendLinkApplyModalContent = () => {
               form="friend-link-apply-form"
               disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className="h-9 cursor-pointer rounded-lg bg-black px-3 text-white shadow-none hover:bg-zinc-800 hover:text-white focus-visible:border-black focus-visible:ring-black/25 disabled:cursor-not-allowed dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:hover:text-black dark:focus-visible:border-white dark:focus-visible:ring-white/35"
+              className="h-9 bg-black px-3 text-white shadow-none hover:bg-zinc-800 hover:text-white focus-visible:border-black focus-visible:ring-black/25 disabled:cursor-not-allowed dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:hover:text-black dark:focus-visible:border-white dark:focus-visible:ring-white/35"
             >
               {isSubmitting ? (
                 <Loader aria-hidden className="size-4 motion-safe:animate-spin" />

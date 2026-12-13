@@ -292,7 +292,10 @@ const ScrollProgress = ({
       {size && (
         <motion.div
           data-slot="scroll-progress-surface"
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 overflow-hidden rounded-[30px] bg-[#09090b] shadow-xl dark:bg-[#2e2e2e]"
+          className={cn(
+            "absolute bottom-0 left-1/2 -translate-x-1/2 overflow-hidden bg-[#09090b] shadow-xl motion-safe:transition-[corner-shape] motion-safe:duration-300 dark:bg-[#2e2e2e]",
+            open && "corner-squircle"
+          )}
           initial={false}
           animate={{
             width: size.width,
@@ -333,7 +336,7 @@ const ScrollProgress = ({
                         type="button"
                         onClick={() => selectSection(s.id)}
                         className={cn(
-                          "flex h-5 min-w-0 w-full items-center pr-3 text-left text-base font-medium leading-5 transition-colors",
+                          "flex h-5 min-w-0 w-full cursor-pointer items-center corner-squircle rounded-md pr-3 text-left text-base font-medium leading-5 transition-colors",
                           isActive
                             ? "text-white"
                             : "text-white/70 hover:text-white"
@@ -371,8 +374,8 @@ const ScrollProgress = ({
             aria-expanded={open}
             aria-label={open ? "Hide sections" : "Show sections"}
             className={cn(
-              "absolute inset-x-0 z-10 flex h-10 items-center justify-between gap-3",
-              open ? "bottom-1" : "bottom-0",
+              "absolute inset-x-0 z-10 flex h-10 cursor-pointer items-center justify-between gap-3 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white",
+              open ? "bottom-1 corner-squircle rounded-2xl" : "bottom-0 rounded-full",
               open ? "px-5" : "px-2"
             )}
             initial={false}

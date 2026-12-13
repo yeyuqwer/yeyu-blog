@@ -8,7 +8,7 @@ export function ModalActionButton({ className, ...props }: ComponentProps<typeof
     <Button
       {...props}
       className={cn(
-        'transition-[background-color,border-color,color,box-shadow,scale] duration-150 motion-safe:active:scale-[0.98] motion-reduce:transition-none',
+        'corner-squircle cursor-pointer rounded-2xl transition-[background-color,border-color,color,box-shadow,scale] duration-150 motion-safe:active:scale-[0.98] motion-reduce:transition-none',
         className,
       )}
     />

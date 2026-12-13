@@ -132,7 +132,7 @@ export function SkyBackgroundControls() {
 
       <button
         type="button"
-        className="focus-visible:outline-theme-ring flex min-h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/35 bg-white/20 text-[11px] text-zinc-600 transition-colors hover:bg-white/40 hover:text-zinc-900 focus-visible:outline-2 motion-reduce:transition-none dark:border-white/10 dark:bg-white/5 dark:text-white/65 dark:hover:bg-white/10 dark:hover:text-white"
+        className="focus-visible:outline-theme-ring corner-squircle flex min-h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/35 bg-white/20 text-[11px] text-zinc-600 transition-colors hover:bg-white/40 hover:text-zinc-900 focus-visible:outline-2 motion-reduce:transition-none dark:border-white/10 dark:bg-white/5 dark:text-white/65 dark:hover:bg-white/10 dark:hover:text-white"
         onClick={resetSkyBackground}
       >
         <RotateLeft aria-hidden className="size-3" />

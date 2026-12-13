@@ -25,7 +25,7 @@ export default function ArticleDisplayPage({
   return (
     <div className="z-10 min-h-dvh">
       <ArticleBlueprint>
-        <article className="flex max-w-3xl flex-1 flex-col gap-4 rounded-sm px-6 py-2">
+        <article className="corner-squircle flex max-w-3xl flex-1 flex-col gap-4 rounded-xl px-6 py-2">
           <header className="flex flex-col items-center justify-center gap-3 text-center">
             {sanitizedTitleHtml != null && (
               <h1

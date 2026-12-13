@@ -123,7 +123,7 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
         className="motion-safe:animate-blueprint-plan pointer-events-none absolute inset-x-6 inset-y-2 z-10 hidden motion-safe:block"
       >
         <div className="absolute -inset-4 bg-[radial-gradient(circle,var(--theme-primary)_0.65px,transparent_0.8px)] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)] bg-size-[12px_12px] opacity-20" />
-        <div className="border-theme-primary/30 absolute inset-0 rounded-sm border border-dashed" />
+        <div className="border-theme-primary/30 corner-squircle absolute inset-0 rounded-xl border border-dashed" />
         <div className="border-theme-primary/15 absolute -inset-x-3 inset-y-0 border-y border-dashed" />
         <div className="border-theme-primary/15 absolute inset-x-0 -inset-y-3 border-x border-dashed" />
 

@@ -35,7 +35,7 @@ function DeleteConfirmation({
         type="button"
         onClick={onCancel}
         disabled={isPending}
-        className="h-full min-w-0 flex-1 cursor-pointer rounded-md text-[11px] text-black/60 transition-[background-color,color,scale] outline-none hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:text-white/60 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white/25"
+        className="corner-squircle h-full min-w-0 flex-1 cursor-pointer rounded-lg text-[11px] text-black/60 transition-[background-color,color,scale] outline-none hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/25 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:text-white/60 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:ring-white/25"
       >
         <LanguageText>{translations.common.cancel}</LanguageText>
       </button>
@@ -45,7 +45,7 @@ function DeleteConfirmation({
         aria-label={translations.comments.deleteLabel(displayName)}
         aria-busy={isPending}
         disabled={isPending}
-        className="relative h-full min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md bg-red-500/10 text-[11px] text-red-600 transition-[background-color,color,scale] outline-none hover:bg-red-500/15 focus-visible:ring-2 focus-visible:ring-red-500/30 focus-visible:ring-inset disabled:pointer-events-none motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:bg-red-400/10 dark:text-red-400 dark:hover:bg-red-400/15"
+        className="corner-squircle relative h-full min-w-0 flex-1 cursor-pointer overflow-hidden rounded-lg bg-red-500/10 text-[11px] text-red-600 transition-[background-color,color,scale] outline-none hover:bg-red-500/15 focus-visible:ring-2 focus-visible:ring-red-500/30 focus-visible:ring-inset disabled:pointer-events-none motion-safe:active:scale-[0.96] motion-reduce:transition-none dark:bg-red-400/10 dark:text-red-400 dark:hover:bg-red-400/15"
       >
         <LanguageText>{translations.comments.delete}</LanguageText>
         {isPending && (
@@ -133,7 +133,7 @@ export function CommentDeleteAction({
             ? { duration: 0 }
             : { type: 'spring', stiffness: 500, damping: 34, mass: 0.7 }
         }
-        className="pointer-events-none absolute inset-0 origin-right rounded-lg bg-black/5 dark:bg-white/6"
+        className="corner-squircle pointer-events-none absolute inset-0 origin-right rounded-xl bg-black/5 dark:bg-white/6"
       />
       <AnimatePresence initial={false}>
         {isConfirming ? (
@@ -157,7 +157,7 @@ export function CommentDeleteAction({
             animate={{ opacity: 1, pointerEvents: 'auto' }}
             exit={{ opacity: 0, pointerEvents: 'none' }}
             transition={{ duration: reducedMotion ? 0 : 0.12 }}
-            className="absolute top-0 right-0 flex size-7 cursor-pointer items-center justify-center rounded-lg text-black/45 transition-colors outline-none hover:bg-red-500/10 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none dark:text-white/45 dark:hover:bg-red-400/10 dark:hover:text-red-400 dark:focus-visible:ring-white/20"
+            className="corner-squircle absolute top-0 right-0 flex size-7 cursor-pointer items-center justify-center rounded-xl text-black/45 transition-colors outline-none hover:bg-red-500/10 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none dark:text-white/45 dark:hover:bg-red-400/10 dark:hover:text-red-400 dark:focus-visible:ring-white/20"
           >
             <Trash2 aria-hidden className="size-3.5" />
           </motion.button>

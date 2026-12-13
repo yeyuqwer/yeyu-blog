@@ -1,13 +1,6 @@
 'use client'
 
-import {
-  AnimatePresence,
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from 'motion/react'
+import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useIsHydrated } from '@/hooks/common/use-is-hydrated'
@@ -341,6 +334,8 @@ export type LightboxProps = {
   className?: string
 }
 
+const previewRadius = 24
+
 type Landing = { dx: number; dy: number; s: number; o: number; r: number }
 
 function getLanding(
@@ -353,7 +348,7 @@ function getLanding(
     const originRect = origin.getBoundingClientRect()
     if (originRect.width > 0) {
       const scale = originRect.width / content.offsetWidth
-      const radius = Number.parseFloat(getComputedStyle(origin).borderTopLeftRadius) || 9
+      const radius = Number.parseFloat(getComputedStyle(origin).borderTopLeftRadius)
       return {
         dx: originRect.left + originRect.width / 2 - (frameRect.left + frameRect.width / 2),
         dy: originRect.top + originRect.height / 2 - (frameRect.top + frameRect.height / 2),
@@ -363,7 +358,7 @@ function getLanding(
       }
     }
   }
-  return { dx: 0, dy: 10, s: 0.97, o: 0, r: 14 }
+  return { dx: 0, dy: 10, s: 0.97, o: 0, r: previewRadius }
 }
 
 function LightboxToolbar({
@@ -393,7 +388,7 @@ function LightboxToolbar({
     >
       <p
         id={titleId}
-        className="pointer-events-auto max-w-[65%] truncate rounded-[9px] border border-stone-200 bg-white px-2.5 py-1.5 text-[12.5px] text-stone-700 dark:border-white/[0.16] dark:bg-[#1D1D1A] dark:text-stone-200"
+        className="corner-squircle pointer-events-auto max-w-[65%] truncate rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-[12.5px] text-stone-700 dark:border-white/[0.16] dark:bg-[#1D1D1A] dark:text-stone-200"
       >
         {caption ?? alt}
       </p>
@@ -402,7 +397,7 @@ function LightboxToolbar({
           type="button"
           onClick={onToggleZoom}
           aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
-          className="grid size-8 place-items-center rounded-[9px] border border-stone-200 bg-white text-stone-500 transition-[border-color,color,box-shadow] duration-150 outline-none hover:border-stone-300 hover:text-stone-700 focus-visible:border-[#4568FF] focus-visible:shadow-[0_1px_2px_rgba(28,25,23,0.08),0_10px_20px_-14px_rgba(69,104,255,0.6)] dark:border-white/[0.16] dark:bg-[#1D1D1A] dark:text-stone-400 dark:hover:border-white/20 dark:hover:text-stone-200 dark:focus-visible:border-[#93B0FF] dark:focus-visible:shadow-[0_10px_20px_-14px_rgba(147,176,255,0.5)]"
+          className="corner-squircle grid size-8 cursor-pointer place-items-center rounded-xl border border-stone-200 bg-white text-stone-500 transition-[border-color,color,box-shadow] duration-150 outline-none hover:border-stone-300 hover:text-stone-700 focus-visible:border-[#4568FF] focus-visible:shadow-[0_1px_2px_rgba(28,25,23,0.08),0_10px_20px_-14px_rgba(69,104,255,0.6)] dark:border-white/[0.16] dark:bg-[#1D1D1A] dark:text-stone-400 dark:hover:border-white/20 dark:hover:text-stone-200 dark:focus-visible:border-[#93B0FF] dark:focus-visible:shadow-[0_10px_20px_-14px_rgba(147,176,255,0.5)]"
         >
           <svg
             viewBox="0 0 256 256"
@@ -428,7 +423,7 @@ function LightboxToolbar({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="grid size-8 place-items-center rounded-[9px] border border-stone-200 bg-white text-stone-500 transition-[border-color,color,box-shadow] duration-150 outline-none hover:border-stone-300 hover:text-stone-700 focus-visible:border-[#4568FF] focus-visible:shadow-[0_1px_2px_rgba(28,25,23,0.08),0_10px_20px_-14px_rgba(69,104,255,0.6)] dark:border-white/[0.16] dark:bg-[#1D1D1A] dark:text-stone-400 dark:hover:border-white/20 dark:hover:text-stone-200 dark:focus-visible:border-[#93B0FF] dark:focus-visible:shadow-[0_10px_20px_-14px_rgba(147,176,255,0.5)]"
+          className="corner-squircle grid size-8 cursor-pointer place-items-center rounded-xl border border-stone-200 bg-white text-stone-500 transition-[border-color,color,box-shadow] duration-150 outline-none hover:border-stone-300 hover:text-stone-700 focus-visible:border-[#4568FF] focus-visible:shadow-[0_1px_2px_rgba(28,25,23,0.08),0_10px_20px_-14px_rgba(69,104,255,0.6)] dark:border-white/[0.16] dark:bg-[#1D1D1A] dark:text-stone-400 dark:hover:border-white/20 dark:hover:text-stone-200 dark:focus-visible:border-[#93B0FF] dark:focus-visible:shadow-[0_10px_20px_-14px_rgba(147,176,255,0.5)]"
         >
           <svg
             viewBox="0 0 256 256"
@@ -483,8 +478,7 @@ function Stage({
   const fy = useMotionValue(0)
   const fs = useMotionValue(1)
   const fo = useMotionValue(0)
-  const fr = useMotionValue(14)
-  const clipPath = useTransform(fr, radius => `inset(0 round ${radius}px)`)
+  const fr = useMotionValue(previewRadius)
 
   const { frameRef, contentRef, bind, scale, x, y, zoomed, settledZoom, reset, zoomAt } =
     useLightbox({ maxScale, onDismiss: onClose })
@@ -521,7 +515,7 @@ function Stage({
       fy.set(0)
       fs.set(1)
       fo.set(1)
-      fr.set(14)
+      fr.set(previewRadius)
       return
     }
     const d = getLanding(frameRef.current, contentRef.current, originRef?.current)
@@ -536,7 +530,7 @@ function Stage({
       animate(fy, 0, HOME),
       animate(fs, 1, HOME),
       animate(fo, 1, HOME),
-      animate(fr, 14, HOME),
+      animate(fr, previewRadius, HOME),
     ]
     return () => runs.forEach(r => r.stop())
   }, [contentRef, fo, fr, frameRef, fs, fx, fy, originRef, reduced])
@@ -638,10 +632,10 @@ function Stage({
             width={width}
             height={height}
             draggable={false}
-            style={{ x, y, scale, clipPath }}
+            style={{ x, y, scale, borderRadius: fr }}
             variants={{ away: unwind }}
             exit="away"
-            className="h-auto max-h-full w-auto max-w-full object-contain"
+            className="corner-squircle h-auto max-h-full w-auto max-w-full object-contain"
           />
         </motion.div>
       </div>

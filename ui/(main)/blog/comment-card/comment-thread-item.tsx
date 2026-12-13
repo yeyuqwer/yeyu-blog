@@ -112,7 +112,7 @@ function CommentHeader({
             type="button"
             variant="ghost"
             size="icon-xs"
-            className="size-7 rounded-lg text-black/45 hover:bg-black/5 hover:text-black motion-reduce:transition-none dark:text-white/45 dark:hover:bg-white/5 dark:hover:text-white"
+            className="corner-squircle size-7 cursor-pointer rounded-xl text-black/45 hover:bg-black/5 hover:text-black motion-reduce:transition-none dark:text-white/45 dark:hover:bg-white/5 dark:hover:text-white"
             aria-label={translations.comments.replyLabel(formattedDisplayName)}
             onClick={() => {
               if (!isLoggedIn) {
