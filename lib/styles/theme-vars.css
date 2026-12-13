@@ -19,6 +19,54 @@
   color-scheme: dark;
 }
 
+#theme-switch-flower:popover-open {
+  --petal-duration: 420ms;
+  animation: theme-flower-appear 160ms ease-out both;
+}
+
+#theme-switch-flower:popover-open path,
+#theme-switch-flower:popover-open circle {
+  stroke-dasharray: 1;
+  animation: theme-flower-draw var(--petal-duration) cubic-bezier(0.32, 0, 0.58, 1) both;
+}
+
+#theme-switch-flower:popover-open circle {
+  animation-delay: var(--petal-duration);
+  animation-duration: 140ms;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+@keyframes theme-flower-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes theme-flower-draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  8% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+:root[data-theme-switching]::view-transition-group(root),
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @theme inline {
   --color-theme-primary: var(--theme-primary);
   --color-theme-background: var(--theme-background);
