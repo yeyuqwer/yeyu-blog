@@ -13,7 +13,6 @@ const getServerPortalSnapshot = () => null
 
 export function MainScrollBlur() {
   const [hasContentBelow, setHasContentBelow] = useState(false)
-  const [isScrollProgressOpen, setIsScrollProgressOpen] = useState(false)
   const portal = useSyncExternalStore(subscribePortal, getPortalSnapshot, getServerPortalSnapshot)
 
   useEffect(() => {
@@ -33,40 +32,19 @@ export function MainScrollBlur() {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    const updateScrollProgressState = () => {
-      setIsScrollProgressOpen(
-        document.querySelector('[data-slot="scroll-progress"][data-open="true"]') != null,
-      )
-    }
-
-    updateScrollProgressState()
-
-    const observer = new MutationObserver(updateScrollProgressState)
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ['data-open'],
-      subtree: true,
-    })
-
-    return () => observer.disconnect()
-  }, [])
-
   if (portal == null) return null
 
   return createPortal(
-    <>
-      {isScrollProgressOpen && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-40 bg-transparent backdrop-blur-[1px] select-none"
-        />
-      )}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-[linear-gradient(transparent,rgba(255,255,255,0.9))] [mask-image:linear-gradient(to_top,black_40%,transparent)] backdrop-blur-[10px] transition-opacity duration-300 select-none [-webkit-mask-image:linear-gradient(to_top,black_40%,transparent)] motion-reduce:transition-none dark:bg-[linear-gradient(transparent,rgba(0,0,0,0.85))] ${hasContentBelow ? 'opacity-100' : 'opacity-0'}`}
-      />
-    </>,
+    <div
+      data-main-scroll-blur={hasContentBelow}
+      className="absolute inset-x-0 bottom-0 z-20 h-(--scroll-blur-height)"
+    >
+      <div className="h-full backdrop-blur-[0.5px]" />
+      <div className="h-[86%] backdrop-blur-[0.8px]" />
+      <div className="h-[72%] backdrop-blur-[1.1px]" />
+      <div className="h-[58%] backdrop-blur-[1.4px]" />
+      <div className="h-[44%] backdrop-blur-[1.7px]" />
+    </div>,
     portal,
   )
 }
