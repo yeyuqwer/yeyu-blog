@@ -10,8 +10,7 @@ const LanguageContext = createContext<
       language: Language
       isLanguageChanging: boolean
       toggleLanguage: () => void
-      unavailable: boolean
-      setOriginal: (path: string | null) => void
+      setOriginal: (article: { pathname: string; language: Language } | null) => void
     }
   | undefined
 >(undefined)
@@ -33,23 +32,32 @@ function requireLanguage(value: string) {
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const language = requireLanguage(pathname.split('/')[1])
+  const routeLanguage = requireLanguage(pathname.split('/')[1])
   const router = useRouter()
   const [isLanguageChanging, startTransition] = useTransition()
-  const [original, setOriginal] = useState<string | null>(null)
-  const unavailable = original === pathname
+  const [original, setOriginal] = useState<{ pathname: string; language: Language } | null>(null)
+  const language = original?.pathname === pathname ? original.language : routeLanguage
 
   useLayoutEffect(() => {
     document.documentElement.lang = languageHtmlLang[language]
   }, [language])
 
   const toggleLanguage = () => {
-    if (isLanguageChanging || unavailable) return
-    const path = getLocalizedPathname(pathname, language === 'zh' ? 'en' : 'zh')
+    if (isLanguageChanging) return
+    const nextLanguage = language === 'zh' ? 'en' : 'zh'
+    if (original?.pathname === pathname) {
+      const url = new URL(window.location.href)
+      if (nextLanguage === 'en') url.searchParams.set('ui', 'en')
+      else url.searchParams.delete('ui')
+      window.history.replaceState(null, '', url)
+      setOriginal({ pathname, language: nextLanguage })
+      return
+    }
+    const path = getLocalizedPathname(pathname, nextLanguage)
     const hash = pathname.includes('/blog/') ? '' : window.location.hash
     startTransition(() => router.replace(path + window.location.search + hash, { scroll: false }))
   }
-  const value = { language, isLanguageChanging, toggleLanguage, unavailable, setOriginal }
+  const value = { language, isLanguageChanging, toggleLanguage, setOriginal }
 
   return <LanguageContext value={value}>{children}</LanguageContext>
 }
@@ -64,12 +72,21 @@ export function useLanguage() {
   return context
 }
 
-export function OriginalOnly({ slug }: { slug: string }) {
+export function OriginalOnly() {
+  const pathname = usePathname()
   const { setOriginal } = useLanguage()
   useLayoutEffect(() => {
-    setOriginal('/zh/blog/' + slug)
-    return () => setOriginal(null)
-  }, [setOriginal, slug])
+    const syncLanguage = () => {
+      const english = new URLSearchParams(window.location.search).get('ui') === 'en'
+      setOriginal({ pathname, language: english ? 'en' : 'zh' })
+    }
+    syncLanguage()
+    window.addEventListener('popstate', syncLanguage)
+    return () => {
+      window.removeEventListener('popstate', syncLanguage)
+      setOriginal(null)
+    }
+  }, [setOriginal, pathname])
   return null
 }
 

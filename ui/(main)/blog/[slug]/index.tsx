@@ -18,8 +18,12 @@ export async function BlogDetail({ slug, language }: { slug: string; language: L
 
   return (
     <div className="flex flex-col gap-4">
-      {!record.hasEnglish && <OriginalOnly slug={slug} />}
-      <ArticleDisplayPage createdAt={createdAt} sanitizedContent={sanitizedBlogHtml.toString()} />
+      {!record.hasEnglish && <OriginalOnly />}
+      <ArticleDisplayPage
+        language={language}
+        createdAt={createdAt}
+        sanitizedContent={sanitizedBlogHtml.toString()}
+      />
       <HorizontalDividingLine />
       <DeferredCommentCard articleId={id} />
       <MainScrollBlur />

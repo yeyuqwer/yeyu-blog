@@ -9,10 +9,9 @@ export const NavItem: FC<
   {
     item: NavRoute
     elRef?: React.Ref<HTMLAnchorElement | HTMLButtonElement>
-    disabledReason?: string
     onButtonClick?: () => void
   } & Omit<ComponentProps<'a'>, 'href' | 'ref'>
-> = ({ item, className, children, elRef, onButtonClick, disabledReason, ...props }) => {
+> = ({ item, className, children, elRef, onButtonClick, ...props }) => {
   const isButton = item.type === 'button'
   const { setModalOpen } = useModalActions()
   const { language } = useLanguage()
@@ -23,9 +22,7 @@ export const NavItem: FC<
         ref={elRef as React.Ref<HTMLButtonElement>}
         className={className}
         type="button"
-        disabled={!!disabledReason}
-        title={disabledReason}
-        aria-label={disabledReason ?? props['aria-label']}
+        aria-label={props['aria-label']}
         onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
           if (item.disabled === true) {
             e.preventDefault()

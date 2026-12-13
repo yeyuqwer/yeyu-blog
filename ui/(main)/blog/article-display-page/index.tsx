@@ -1,4 +1,5 @@
 import { customMarkdownTheme } from '@/lib/core/markdown/markdown-style'
+import { type Language, languageHtmlLang } from '@/lib/i18n/config'
 import { toDisplayDate } from '@/lib/utils/common/time'
 import { MarkdownCodeBlockEnhancer } from '@/ui/components/shared/markdown-code-block-enhancer'
 import { ArticleBlueprint } from './article-blueprint'
@@ -9,9 +10,11 @@ import { extractHeadings } from './utils/extract-headings'
 import { extractTitleAndBody } from './utils/extract-title-and-body'
 
 export default function ArticleDisplayPage({
+  language,
   createdAt,
   sanitizedContent,
 }: {
+  language: Language
   createdAt: Date
   sanitizedContent: string
 }) {
@@ -25,7 +28,10 @@ export default function ArticleDisplayPage({
   return (
     <div className="z-10 min-h-dvh">
       <ArticleBlueprint>
-        <article className="corner-squircle flex max-w-3xl flex-1 flex-col gap-4 rounded-xl px-6 py-2">
+        <article
+          lang={languageHtmlLang[language]}
+          className="corner-squircle flex max-w-3xl flex-1 flex-col gap-4 rounded-xl px-6 py-2"
+        >
           <header className="flex flex-col items-center justify-center gap-3 text-center">
             {sanitizedTitleHtml != null && (
               <h1
