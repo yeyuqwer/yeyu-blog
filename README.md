@@ -11,6 +11,7 @@
 - 前台：中英文主页、博客、友链
 - 内容：Markdown 渲染、代码高亮、标签分类、博客评论与回复
 - 后台：博客、标签、友链、评论管理
+- [文章英译](#文章英译)：按段流式翻译、中英对照校对、草稿编辑与独立发布
 - 登录：Better Auth、GitHub OAuth、Google OAuth、SIWE 钱包登录
 - 上传：UploadThing 图片上传
 - 个性化：主题切换、天空背景控制、背景音乐
@@ -21,6 +22,7 @@
 - Tailwind CSS 4 / shadcn/ui / Base UI / Motion
 - Better Auth / Viem / SIWE
 - Drizzle ORM / PostgreSQL / node-postgres
+- Vercel AI SDK（`ai`、`@ai-sdk/openai`）/ OpenAI / DeepSeek
 - TanStack Query / TanStack Table / Zustand
 - UploadThing / Unified / Remark / Rehype / rehype-highlight
 - Biome / Lefthook / lint-staged / Commitlint / czg
@@ -89,6 +91,9 @@ SMTP_USER=
 SMTP_PASS=
 MAIL_FROM="叶鱼博客 <notice@example.com>"
 MAIL_TO=
+
+TRANSLATION_MODEL=
+TRANSLATION_API_KEY=
 ```
 
 Gmail 应用专用密码可以不写空格，代码发送前也会自动移除空白。
@@ -100,6 +105,17 @@ openssl rand -base64 32
 ```
 
 当前服务端环境变量校验要求 GitHub 和 Google 两组 OAuth 都填写。`ADMIN_EMAILS` 支持使用空格或英文逗号分隔多个邮箱；`ADMIN_WALLET_ADDRESS` 是可选项，不需要钱包登录后台时可以留空。SMTP 配置需要整组填写或全部留空；`MAIL_TO` 是站长通知收件人，多个邮箱用英文逗号分隔。
+
+### 配置翻译模型（可选）
+
+只需填写两个服务端变量。将 `TRANSLATION_MODEL` 设为下表中的一个模型名，将 `TRANSLATION_API_KEY` 设为对应服务商的密钥。项目会根据模型名选择接口地址。
+
+| 服务商   | 项目接受的 `TRANSLATION_MODEL` 值   |
+| -------- | ----------------------------------- |
+| OpenAI   | `gpt-6.2-sol`、`gpt-5.4-mini`       |
+| DeepSeek | `deepseek-flash`、`deepseek-v4-pro` |
+
+两个变量都留空时，仍可手动翻译、保存草稿和发布英文版。只填写其中一个会导致环境变量校验失败。
 
 ### 配置数据库
 

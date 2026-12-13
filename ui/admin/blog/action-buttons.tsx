@@ -3,6 +3,7 @@ import { Edit2, Eye, Trash2 } from 'reicon-react'
 import { cn } from '@/lib/utils/common/shadcn'
 import { useModalActions } from '@/store/use-modal-store'
 import { Button, buttonVariants } from '@/ui/shadcn/button'
+import { TranslationLink } from './translation/navigation'
 
 export default function ActionButtons({
   blogId,
@@ -18,7 +19,7 @@ export default function ActionButtons({
   return (
     <section className="flex items-center gap-1">
       <Link
-        href={`/blog/${slug}`}
+        href={`/zh/blog/${slug}`}
         aria-label={`预览文章：${title}`}
         className={cn(buttonVariants({ variant: 'outline', className: 'size-8' }))}
         target="_blank"
@@ -33,6 +34,8 @@ export default function ActionButtons({
       >
         <Edit2 aria-hidden className="size-4" />
       </Link>
+
+      <TranslationLink slug={slug} title={title} />
 
       <Button
         variant="outline"

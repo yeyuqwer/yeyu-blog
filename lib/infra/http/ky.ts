@@ -18,12 +18,8 @@ async function httpRequest<T = unknown>(params: HttpRequestParams): Promise<T> {
     let status: number | undefined
     let json: unknown
     if (error instanceof HTTPError) {
-      try {
-        status = error.response.status
-        json = await error.response.json()
-      } catch {
-        // ignore
-      }
+      status = error.response.status
+      json = error.data
     }
     if (error instanceof Error) {
       throw new HttpRequestError(undefined, { data: { status, json }, cause: error })
@@ -37,9 +33,17 @@ export async function apiRequest<T = unknown>(params: HttpRequestParams): Promis
     return await httpRequest<T>({ prefix: '/api', ...params })
   } catch (error) {
     if (error instanceof HttpRequestError) {
-      if (error.status != null && error.json != null) {
-        const json = error.json as { name: string; message: string; data: unknown }
-
+      const json = error.json
+      if (
+        error.status != null &&
+        json != null &&
+        typeof json === 'object' &&
+        'name' in json &&
+        typeof json.name === 'string' &&
+        'message' in json &&
+        typeof json.message === 'string' &&
+        'data' in json
+      ) {
         throw new ApiRequestError(json.message, {
           data: {
             status: error.status,

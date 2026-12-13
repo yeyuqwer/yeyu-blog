@@ -2,8 +2,9 @@
 const config = {
   siteUrl: process.env.SITE_URL,
   generateRobotsTxt: true,
-  exclude: ['/admin/*', '/auth/*', '/api/*', '/server-sitemap.xml'],
+  exclude: ['/admin/*', '/auth/*', '/api/*', '/server-sitemap.xml', '/zh/blog/*', '/en/blog/*'],
   robotsTxtOptions: {
+    additionalSitemaps: [`${process.env.SITE_URL}/server-sitemap.xml`],
     policies: [
       {
         userAgent: '*',

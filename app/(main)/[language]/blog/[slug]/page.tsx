@@ -1,19 +1,15 @@
 import type { Metadata } from 'next'
-import { and, eq } from 'drizzle-orm'
 import { notFound } from 'next/navigation'
 import { seoMetadata } from '@/config/seo'
-import { db } from '@/db/instance'
-import { blogs } from '@/db/schema'
+import { publicArticle, publishedPaths } from '@/lib/core/translation/public'
 import { getRouteLanguage } from '@/lib/i18n/get-route-language'
 import { BlogDetail } from '@/ui/(main)/blog/[slug]'
 
-export async function generateStaticParams() {
-  const publishedBlogs = await db
-    .select({ slug: blogs.slug })
-    .from(blogs)
-    .where(eq(blogs.isPublished, true))
-
-  return publishedBlogs.map(blog => ({ slug: blog.slug }))
+export async function generateStaticParams({ params }: { params: { language: string } }) {
+  const paths = await publishedPaths()
+  return paths
+    .filter(path => params.language === 'zh' || path.hasEnglish)
+    .map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({
@@ -23,10 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { language: languageParam, slug } = await params
   const language = getRouteLanguage(languageParam)
-  const blog = await db.query.blogs.findFirst({
-    where: and(eq(blogs.slug, slug), eq(blogs.isPublished, true)),
-    columns: { title: true },
-  })
+  const blog = await publicArticle(slug, language)
 
   if (blog == null) {
     notFound()
@@ -39,7 +32,7 @@ export async function generateMetadata({
       canonical: `/${language}/blog/${slug}`,
       languages: {
         zh: `/zh/blog/${slug}`,
-        en: `/en/blog/${slug}`,
+        ...(blog.hasEnglish ? { en: `/en/blog/${slug}` } : {}),
       },
     },
   }
@@ -50,7 +43,7 @@ export default async function Page({
 }: {
   params: Promise<{ language: string; slug: string }>
 }) {
-  const slug = (await params).slug
+  const { slug, language } = await params
 
-  return <BlogDetail slug={slug} />
+  return <BlogDetail slug={slug} language={getRouteLanguage(language)} />
 }

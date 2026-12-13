@@ -9,6 +9,7 @@ import {
   blogToBlogTagRelations,
   sessionRelations,
   siteCommentsRelations,
+  translationRelations,
   userRelations,
   walletAddressRelations,
 } from './relations'
@@ -35,6 +36,7 @@ export const db = drizzle(normalizeConnectionString(serverEnv.DATABASE_URL), {
     blogToBlogTagRelations,
     sessionRelations,
     siteCommentsRelations,
+    translationRelations,
     userRelations,
     walletAddressRelations,
   },

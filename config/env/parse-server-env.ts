@@ -55,6 +55,12 @@ const serverEnvSchema = z
         'DATABASE_URL must be a PostgreSQL URL',
       ),
 
+    TRANSLATION_MODEL: z.preprocess(
+      emptyStringToUndefined,
+      z.enum(['gpt-6.2-sol', 'gpt-5.4-mini', 'deepseek-flash', 'deepseek-v4-pro']).optional(),
+    ),
+    TRANSLATION_API_KEY: optionalEnvString,
+
     // * 网站地址
     SITE_URL: z
       .url()
@@ -113,6 +119,13 @@ const serverEnvSchema = z
     MAIL_TO: optionalEmailList,
   })
   .superRefine((env, context) => {
+    if ((env.TRANSLATION_MODEL == null) !== (env.TRANSLATION_API_KEY == null)) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Configure TRANSLATION_MODEL and TRANSLATION_API_KEY together.',
+      })
+    }
+
     const configuredSmtpKeys = smtpConfigKeys.filter(key => env[key] !== undefined)
 
     if (configuredSmtpKeys.length > 0 && configuredSmtpKeys.length < smtpConfigKeys.length) {

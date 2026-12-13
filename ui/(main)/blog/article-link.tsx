@@ -10,11 +10,13 @@ import {
 } from '@/ui/components/shared/wave-link'
 
 export const ArticleLink = ({
-  slug,
+  href,
+  contentLanguage,
   title,
   createdAt,
 }: {
-  slug: string
+  href: string
+  contentLanguage: 'zh' | 'en'
   title: string
   createdAt: Date | string
 }) => {
@@ -22,7 +24,7 @@ export const ArticleLink = ({
 
   return (
     <Link
-      href={`/${language}/blog/${slug}`}
+      href={href}
       className={cn(
         'hover:text-theme-primary focus-visible:outline-theme-ring flex cursor-pointer items-center justify-between gap-4 rounded-sm p-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:gap-10 dark:hover:text-white',
         waveLinkTriggerClassName,
@@ -31,7 +33,12 @@ export const ArticleLink = ({
       <h2
         className={cn(waveLinkUnderlineClassName, 'after:bg-theme-primary min-w-0 pb-1 leading-6')}
       >
-        <span className="block truncate">{title}</span>
+        <span lang={contentLanguage === 'zh' ? 'zh-CN' : 'en'} className="wrap-anywhere">
+          {title}
+        </span>
+        {language === 'en' && contentLanguage === 'zh' && (
+          <span className="text-muted-foreground ml-2 inline-block text-xs">Chinese original</span>
+        )}
       </h2>
       <time className="group-hover/wave-link:text-theme-primary shrink-0 text-sm text-zinc-400 transition-colors duration-200 motion-reduce:transition-none dark:group-hover/wave-link:text-white">
         {toDisplayDate(Date.parse(String(createdAt)))}

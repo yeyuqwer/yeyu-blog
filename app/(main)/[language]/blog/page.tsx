@@ -13,6 +13,6 @@ export async function generateMetadata({
   return seoMetadata[language].blog
 }
 
-export default function Page() {
-  return <BlogListPage />
+export default async function Page({ params }: { params: Promise<{ language: string }> }) {
+  return <BlogListPage language={getRouteLanguage((await params).language)} />
 }

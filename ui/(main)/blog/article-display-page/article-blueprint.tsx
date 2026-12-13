@@ -6,7 +6,7 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
   const contentRef = useRef<HTMLDivElement>(null)
   const planRef = useRef<HTMLDivElement>(null)
   const [shapes, setShapes] = useState<
-    { kind: 'text' | 'box'; x: number; y: number; width: number; height: number }[]
+    { id: string; kind: 'text' | 'box'; x: number; y: number; width: number; height: number }[]
   >([])
 
   useLayoutEffect(() => {
@@ -28,7 +28,7 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
         '[data-article-blueprint-text], #article-content :is(h1, h2, h3, h4, h5, h6, p, li, pre, table, .md-image-frame, video)',
       )
 
-      for (const element of elements) {
+      for (const [elementIndex, element] of elements.entries()) {
         if (nextShapes.length >= 48) break
         if (element.parentElement?.closest('pre, table') != null) continue
 
@@ -42,7 +42,14 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
           const width = Math.min(rect.right, bounds.right) - x
           const height = Math.min(rect.bottom, bounds.bottom) - y
           if (width > 1 && height > 1) {
-            nextShapes.push({ kind: 'box', x: x - bounds.left, y: y - bounds.top, width, height })
+            nextShapes.push({
+              id: `box-${elementIndex}`,
+              kind: 'box',
+              x: x - bounds.left,
+              y: y - bounds.top,
+              width,
+              height,
+            })
           }
           continue
         }
@@ -70,14 +77,21 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
           })
         }
 
-        for (const line of lines.values()) {
+        for (const [lineIndex, line] of Array.from(lines.values()).entries()) {
           if (nextShapes.length >= 48) break
           const x = Math.max(line.left, bounds.left)
           const width = Math.min(line.right, bounds.right) - x
           const height = Math.min(10, Math.max(4, line.height / 2))
           const y = line.top - bounds.top + (line.height - height) / 2
           if (width > 1 && y >= 0 && y + height <= bounds.height) {
-            nextShapes.push({ kind: 'text', x: x - bounds.left, y, width, height })
+            nextShapes.push({
+              id: `text-${elementIndex}-${lineIndex}`,
+              kind: 'text',
+              x: x - bounds.left,
+              y,
+              width,
+              height,
+            })
           }
         }
       }
@@ -116,7 +130,7 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
         <svg aria-hidden className="text-theme-primary absolute inset-0 size-full overflow-visible">
           {shapes.map((shape, index) => (
             <g
-              key={`${shape.kind}-${shape.x}-${shape.y}`}
+              key={shape.id}
               className="motion-safe:animate-blueprint-rule"
               style={{ animationDelay: `${Math.min(index * 18, 140)}ms` }}
             >

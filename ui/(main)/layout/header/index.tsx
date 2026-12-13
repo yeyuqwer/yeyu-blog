@@ -21,7 +21,7 @@ export default function Header() {
   const pathname = usePathname()
   const isHeaderVisible = useScrollVisibility()
   const [wordmarkAnimationKey, setWordmarkAnimationKey] = useState(0)
-  const { language, toggleLanguage } = useLanguage()
+  const { language, toggleLanguage, unavailable } = useLanguage()
   const translations = useTranslations()
   const languagePathPrefix = `/${language}`
   const currentPathname = getRoutePathname(pathname)
@@ -65,6 +65,7 @@ export default function Header() {
                     ? translations.header.switchLanguageLabel
                     : translations.header.routes[route.pathName]
                 }
+                disabledReason={isLanguageRoute && unavailable ? '暂无英文版' : undefined}
                 onButtonClick={isLanguageRoute ? toggleLanguage : undefined}
                 className={cn(
                   'flex h-full min-w-0 items-center justify-center text-xs leading-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:text-lg',

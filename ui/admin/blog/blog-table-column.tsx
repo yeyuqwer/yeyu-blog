@@ -13,6 +13,12 @@ import PublishToggleSwitch from './publish-toggle-switch'
 export const columns: ColumnDef<typeof dataTableFeatures, BlogListItem>[] = [
   {
     accessorKey: 'title',
+    cell: ({ row }) => (
+      <div>
+        <div>{row.original.title}</div>
+        <div className="text-muted-foreground mt-1 text-xs">{row.original.translationStatus}</div>
+      </div>
+    ),
     header: () => {
       return (
         <span className="flex items-center gap-1">

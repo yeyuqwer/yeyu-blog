@@ -1,11 +1,11 @@
 import type { SQL } from 'drizzle-orm'
 import { and, count, countDistinct, desc, eq, inArray, like, ne } from 'drizzle-orm'
-import { revalidatePath } from 'next/cache'
 import { db } from '@/db/instance'
-import { blogs, blogTags, blogToBlogTag, siteComments } from '@/db/schema'
+import { blogs, blogTags, blogToBlogTag, siteComments, translationJobs } from '@/db/schema'
 import { BadRequestError } from '@/lib/common/errors/request'
 import { noPermission } from '@/lib/core/auth/guard'
-import { languages } from '@/lib/i18n/config'
+import { revalidateBlogPaths } from '@/lib/core/translation/cache'
+import { articleHash } from '@/lib/core/translation/hash'
 import { readJsonBody } from '@/lib/infra/http/read-json-body'
 import { withResponse } from '@/lib/infra/http/with-response'
 import {
@@ -27,27 +27,6 @@ function parseTagNames(rawTagNames: string | undefined) {
     }
     return acc
   }, [])
-}
-
-function revalidateBlogPaths(...slugs: Array<string | undefined>) {
-  revalidatePath('/admin/blog')
-
-  const uniqueSlugs = new Set<string>()
-
-  for (const slug of slugs) {
-    const normalizedSlug = slug?.trim()
-    if (normalizedSlug != null && normalizedSlug.length > 0) {
-      uniqueSlugs.add(normalizedSlug)
-    }
-  }
-
-  for (const language of languages) {
-    revalidatePath(`/${language}/blog`)
-
-    for (const slug of uniqueSlugs) {
-      revalidatePath(`/${language}/blog/${encodeURIComponent(slug)}`)
-    }
-  }
 }
 
 export const GET = withResponse(async request => {
@@ -95,12 +74,17 @@ export const GET = withResponse(async request => {
         columns: {
           id: true,
           slug: true,
+          sourceHash: true,
           title: true,
           isPublished: true,
           createdAt: true,
           updatedAt: true,
         },
         with: {
+          translations: {
+            columns: { stage: true, sourceHash: true },
+            where: (table, { eq }) => eq(table.language, 'en'),
+          },
           tagLinks: {
             columns: {},
             with: {
@@ -113,10 +97,19 @@ export const GET = withResponse(async request => {
         offset: skip,
       })
       .then(records =>
-        records.map(({ tagLinks, ...blog }) => ({
-          ...blog,
-          tags: tagLinks.map(link => link.tag),
-        })),
+        records.map(({ tagLinks, translations, sourceHash, ...blog }) => {
+          const published = translations.find(item => item.stage === 'published')
+          const draft = translations.find(item => item.stage === 'draft')
+          const translationStatus =
+            published?.sourceHash === sourceHash
+              ? '已有英文版'
+              : draft?.sourceHash === sourceHash
+                ? '英文草稿'
+                : translations.length
+                  ? '英文待更新'
+                  : '未翻译'
+          return { ...blog, translationStatus, tags: tagLinks.map(link => link.tag) }
+        }),
       ),
     db
       .select({ value: count() })
@@ -173,6 +166,7 @@ export const POST = withResponse(async request => {
       .insert(blogs)
       .values({
         title: payload.title,
+        sourceHash: articleHash(payload.title, payload.content),
         slug: payload.slug,
         isPublished: payload.isPublished,
         content: payload.content,
@@ -251,9 +245,17 @@ export const PATCH = withResponse(async request => {
   }
 
   const updated = await db.transaction(async transaction => {
+    const [current] = await transaction.select().from(blogs).where(eq(blogs.id, id)).for('update')
+    if (!current) throw new BadRequestError('文章已删除')
+    const sourceHash = articleHash(title ?? current.title, content ?? current.content)
+    if (sourceHash !== current.sourceHash) {
+      await transaction.delete(translationJobs).where(eq(translationJobs.blogId, id))
+    }
+
     const [updatedBlog] = await transaction
       .update(blogs)
       .set({
+        sourceHash,
         ...(title != null ? { title } : {}),
         ...(slug != null ? { slug } : {}),
         ...(isPublished != null ? { isPublished } : {}),

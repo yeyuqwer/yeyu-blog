@@ -14,6 +14,7 @@ import { useBlogTagsQuery } from '@/hooks/api/tag/use-blog-tags-query'
 import { createBlog } from '@/lib/api/blog/create-blog'
 import { updateBlog } from '@/lib/api/blog/update-blog'
 import { useModalActions } from '@/store/use-modal-store'
+import { TranslationLink } from '@/ui/admin/blog/translation/navigation'
 import { PublishedFormField } from '@/ui/components/shared/admin-form-fields'
 import { Button } from '@/ui/shadcn/button'
 import { Combobox } from '@/ui/shadcn/combobox'
@@ -92,6 +93,7 @@ export const BlogEditForm: FC<{
       queryClient.invalidateQueries({ queryKey: ['public-blog-list'] })
 
       sileo.success({ title: '保存成功' })
+      form.reset(variables)
       push(`/admin/blog/edit/${variables.slug}`)
     },
     onError: error => {
@@ -238,6 +240,15 @@ export const BlogEditForm: FC<{
             </FormItem>
           )}
         />
+
+        {article &&
+          (isPending || form.formState.isDirty ? (
+            <Button type="button" variant="outline" disabled>
+              保存原文后可翻译
+            </Button>
+          ) : (
+            <TranslationLink slug={form.getValues('slug')} />
+          ))}
 
         <Button type="submit" className="w-full" disabled={isPending}>
           {isPending ? (

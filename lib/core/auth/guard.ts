@@ -11,17 +11,19 @@ export const isTrustedRequestOrigin = (request: NextRequest) => {
   return origin != null && trustedOrigins.includes(origin)
 }
 
-export const noPermission = async () => {
+export const getAdminId = async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
   })
 
   if (session?.user?.id == null || session.user.email == null) {
-    return true
+    return null
   }
 
-  return !session.isAdmin
+  return session.isAdmin ? session.user.id : null
 }
+
+export const noPermission = async () => (await getAdminId()) == null
 
 export const requireSignedInUser = async () => {
   const session = await auth.api.getSession({

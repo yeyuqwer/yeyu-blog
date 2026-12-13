@@ -6,6 +6,7 @@ import {
   blogToBlogTag,
   session,
   siteComments,
+  translations,
   user,
   walletAddress,
 } from './schema'
@@ -40,6 +41,11 @@ export const walletAddressRelations = relations(walletAddress, ({ one }) => ({
 
 export const blogsRelations = relations(blogs, ({ many }) => ({
   tagLinks: many(blogToBlogTag),
+  translations: many(translations),
+}))
+
+export const translationRelations = relations(translations, ({ one }) => ({
+  blog: one(blogs, { fields: [translations.blogId], references: [blogs.id] }),
 }))
 
 export const blogTagsRelations = relations(blogTags, ({ many }) => ({

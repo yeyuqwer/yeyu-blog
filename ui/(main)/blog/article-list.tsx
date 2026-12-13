@@ -1,11 +1,11 @@
-import type { BlogListItem } from '@/lib/api/blog/type'
+import type { publicList } from '@/lib/core/translation/public'
 import { MainEmptyState } from '@/ui/components/shared/main-empty-state'
 import { MainScrollBlur } from '@/ui/components/shared/main-scroll-blur'
 import { ViewportRevealItem, ViewportRevealList } from '@/ui/components/shared/viewport-reveal-list'
 import { ArticleLink } from './article-link'
 
 // TODO: 大括号样式
-export const ArticleList = ({ items }: { items: BlogListItem[] }) => {
+export const ArticleList = ({ items }: { items: Awaited<ReturnType<typeof publicList>> }) => {
   if (items.length === 0) {
     return <MainEmptyState className="m-auto" />
   }
@@ -25,7 +25,7 @@ export const ArticleList = ({ items }: { items: BlogListItem[] }) => {
       acc[year].push(item)
       return acc
     },
-    {} as Record<number, BlogListItem[]>,
+    {} as Record<number, typeof sortedItems>,
   )
 
   const sortedYears = Object.keys(groupedItems)
@@ -48,7 +48,12 @@ export const ArticleList = ({ items }: { items: BlogListItem[] }) => {
               <div className="flex flex-col">
                 {groupedItems[year].map(v => (
                   <ViewportRevealItem as="div" key={v.id} animation="blur">
-                    <ArticleLink slug={v.slug} title={v.title} createdAt={v.createdAt} />
+                    <ArticleLink
+                      href={v.href}
+                      contentLanguage={v.contentLanguage}
+                      title={v.title}
+                      createdAt={v.createdAt}
+                    />
                   </ViewportRevealItem>
                 ))}
               </div>

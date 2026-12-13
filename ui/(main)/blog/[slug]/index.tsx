@@ -1,17 +1,15 @@
-import { and, eq } from 'drizzle-orm'
+import type { Language } from '@/lib/i18n/config'
 import { notFound } from 'next/navigation'
-import { db } from '@/db/instance'
-import { blogs } from '@/db/schema'
 import { processor } from '@/lib/core/markdown/processor'
+import { publicArticle } from '@/lib/core/translation/public'
 import ArticleDisplayPage from '@/ui/(main)/blog/article-display-page'
 import DeferredCommentCard from '@/ui/(main)/blog/comment-card/deferred-comment-card'
+import { OriginalOnly } from '@/ui/components/provider/main/language-provider'
 import HorizontalDividingLine from '@/ui/components/shared/horizontal-dividing-line'
 import { MainScrollBlur } from '@/ui/components/shared/main-scroll-blur'
 
-export async function BlogDetail({ slug }: { slug: string }) {
-  const record = await db.query.blogs.findFirst({
-    where: and(eq(blogs.slug, slug), eq(blogs.isPublished, true)),
-  })
+export async function BlogDetail({ slug, language }: { slug: string; language: Language }) {
+  const record = await publicArticle(slug, language)
 
   if (record == null) notFound()
 
@@ -20,6 +18,7 @@ export async function BlogDetail({ slug }: { slug: string }) {
 
   return (
     <div className="flex flex-col gap-4">
+      {!record.hasEnglish && <OriginalOnly slug={slug} />}
       <ArticleDisplayPage createdAt={createdAt} sanitizedContent={sanitizedBlogHtml.toString()} />
       <HorizontalDividingLine />
       <DeferredCommentCard articleId={id} />

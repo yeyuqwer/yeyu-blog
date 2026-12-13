@@ -18,6 +18,7 @@
     "qwer": "czg"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.134",
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.15",
     "@outpacelabs/avatars": "^0.6.0",
@@ -27,6 +28,7 @@
     "@uploadthing/react": "^7.3.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "ai": "^7.1.5",
     "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",

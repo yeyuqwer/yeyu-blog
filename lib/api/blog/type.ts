@@ -21,6 +21,7 @@ type BlogTagRecord = {
 }
 
 export type BlogListItem = {
+  translationStatus?: string
   id: number
   slug: string
   title: string

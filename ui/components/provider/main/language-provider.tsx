@@ -1,10 +1,8 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-import { createContext, use, useLayoutEffect, useState } from 'react'
-import { seoMetadata } from '@/config/seo'
+import { usePathname, useRouter } from 'next/navigation'
+import { createContext, use, useLayoutEffect, useState, useTransition } from 'react'
 import { isLanguage, type Language, languageHtmlLang } from '@/lib/i18n/config'
-import { getRoutePathname } from '@/lib/i18n/get-route-pathname'
 import { messages } from '@/lib/i18n/messages'
 
 const LanguageContext = createContext<
@@ -12,6 +10,8 @@ const LanguageContext = createContext<
       language: Language
       isLanguageChanging: boolean
       toggleLanguage: () => void
+      unavailable: boolean
+      setOriginal: (path: string | null) => void
     }
   | undefined
 >(undefined)
@@ -31,50 +31,25 @@ function requireLanguage(value: string) {
   return value
 }
 
-function getDocumentTitle(pathname: string, language: Language, currentTitle: string) {
-  const routePathname = getRoutePathname(pathname)
-  const pageTitle =
-    routePathname === '/'
-      ? seoMetadata[language].home.title
-      : routePathname === '/blog'
-        ? seoMetadata[language].blog.title
-        : routePathname === '/friends'
-          ? seoMetadata[language].friends.title
-          : currentTitle.replace(/\s*&\s*(?:叶鱼|Yuuri)$/, '')
-  const siteName = language === 'en' ? 'Yuuri' : '叶鱼'
-
-  return `${pageTitle} & ${siteName}`
-}
-
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const routeLanguage = requireLanguage(pathname.split('/')[1] ?? '')
-  const [targetLanguage, setTargetLanguage] = useState(routeLanguage)
-  const isLanguageChanging = targetLanguage !== routeLanguage
-  const language = isLanguageChanging ? targetLanguage : routeLanguage
-  const nextLanguage = language === 'zh' ? 'en' : 'zh'
-  const nextPathname = getLocalizedPathname(pathname, nextLanguage)
+  const language = requireLanguage(pathname.split('/')[1])
+  const router = useRouter()
+  const [isLanguageChanging, startTransition] = useTransition()
+  const [original, setOriginal] = useState<string | null>(null)
+  const unavailable = original === pathname
 
   useLayoutEffect(() => {
     document.documentElement.lang = languageHtmlLang[language]
-    document.title = getDocumentTitle(pathname, language, document.title)
-  }, [language, pathname])
+  }, [language])
 
   const toggleLanguage = () => {
-    if (isLanguageChanging) return
-
-    const url = new URL(window.location.href)
-
-    url.pathname = nextPathname
-    setTargetLanguage(nextLanguage)
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+    if (isLanguageChanging || unavailable) return
+    const path = getLocalizedPathname(pathname, language === 'zh' ? 'en' : 'zh')
+    const hash = pathname.includes('/blog/') ? '' : window.location.hash
+    startTransition(() => router.replace(path + window.location.search + hash, { scroll: false }))
   }
-
-  const value = {
-    language,
-    isLanguageChanging,
-    toggleLanguage,
-  }
+  const value = { language, isLanguageChanging, toggleLanguage, unavailable, setOriginal }
 
   return <LanguageContext value={value}>{children}</LanguageContext>
 }
@@ -87,6 +62,15 @@ export function useLanguage() {
   }
 
   return context
+}
+
+export function OriginalOnly({ slug }: { slug: string }) {
+  const { setOriginal } = useLanguage()
+  useLayoutEffect(() => {
+    setOriginal('/zh/blog/' + slug)
+    return () => setOriginal(null)
+  }, [setOriginal, slug])
+  return null
 }
 
 export function useTranslations() {
