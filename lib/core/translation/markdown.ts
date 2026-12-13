@@ -27,14 +27,17 @@ function bounds(node: Node) {
 }
 
 function signature(node: Node): unknown {
-  if (node.type === 'text') return 'text'
+  const isLink = node.type === 'link' || node.type === 'linkReference'
+  const hasLabel =
+    isLink && node.children?.some(child => child.type !== 'text' || child.value?.trim())
   return [
     node.type,
     node.depth,
     node.url,
     node.identifier,
     node.value,
-    node.children?.map(signature),
+    hasLabel,
+    node.children?.filter(child => child.type !== 'text').map(signature),
   ]
 }
 
@@ -191,11 +194,17 @@ export function prepareArticle(title: string, content: string) {
       document = document.slice(0, row.start) + value + document.slice(row.end)
     }
     const translated = parser.parse(document)
-    if (
-      JSON.stringify(body.map(signature)) !==
-      JSON.stringify(translated.children.slice(1).map(signature))
-    ) {
-      throw new BadRequestError('译文改变了 Markdown 结构，请检查行内格式和链接')
+    const translatedBody = translated.children.slice(1)
+    for (const [index, original] of body.entries()) {
+      const target = translatedBody[index]
+      if (!target || JSON.stringify(signature(original)) !== JSON.stringify(signature(target))) {
+        throw new BadRequestError(
+          `原文第 ${original.position!.start.line} 行所在段落的 Markdown 结构已改变，请检查行内格式和链接`,
+        )
+      }
+    }
+    if (translatedBody.length > body.length) {
+      throw new BadRequestError('译文中出现了额外的 Markdown 内容块，请检查段落格式')
     }
     const headings = async (markdown: string) =>
       extractHeadings(String(await processor.process(markdown)))
