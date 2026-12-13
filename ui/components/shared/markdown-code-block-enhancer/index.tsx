@@ -17,8 +17,7 @@ type CopyTargetState = {
 }
 
 type CopyTargetAction =
-  | { type: 'clear' }
-  | { type: 'sync'; signature: string; targets: CopyTarget[] }
+  { type: 'clear' } | { type: 'sync'; signature: string; targets: CopyTarget[] }
 
 const initialCopyTargetState: CopyTargetState = {
   signature: '',

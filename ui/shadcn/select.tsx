@@ -39,9 +39,9 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon
-        render={<ChevronDown aria-hidden className="size-4 opacity-50" />}
-      />
+      <SelectPrimitive.Icon>
+        <ChevronDown aria-hidden className="size-4 opacity-50" />
+      </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
 }
