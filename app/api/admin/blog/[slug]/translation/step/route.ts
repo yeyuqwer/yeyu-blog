@@ -12,7 +12,7 @@ import { prepareArticle } from '@/lib/core/translation/markdown'
 import { streamBatch } from '@/lib/core/translation/stream'
 import { readJsonBody } from '@/lib/infra/http/read-json-body'
 
-export const maxDuration = 90
+export const maxDuration = 60
 
 async function claim(request: NextRequest, slug: string) {
   const owner = await authorize(request)
@@ -72,7 +72,11 @@ async function claim(request: NextRequest, slug: string) {
     })
     await tx
       .update(jobs)
-      .set({ attempt, expires: new Date(Date.now() + 100000), updatedAt: new Date() })
+      .set({
+        attempt,
+        expires: new Date(Date.now() + (maxDuration + 10) * 1000),
+        updatedAt: new Date(),
+      })
       .where(eq(jobs.id, id))
     return { title: blog.title, article, job, attempt }
   })
@@ -89,6 +93,7 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string }> },
 ) {
+  const modelDeadline = Date.now() + (maxDuration - 10) * 1000
   const { slug } = await params
   const task = await claim(request, slug).catch(error =>
     Response.json({ message: explain(error) }, { status: 400 }),
@@ -120,10 +125,18 @@ export async function POST(
       try {
         send({ type: 'progress' })
         let position = job.lines.length
-        const result = await streamBatch(title, article.batches[job.batch], signal, (id, text) => {
-          article.validate(position++, text)
-          send({ type: 'paragraph', id, text })
-        })
+        const remainingMs = modelDeadline - Date.now()
+        if (remainingMs <= 0) throw new BadRequestError('翻译准备超时，请重试本批')
+        const result = await streamBatch(
+          title,
+          article.batches[job.batch],
+          signal,
+          remainingMs,
+          (id, text) => {
+            article.validate(position++, text)
+            send({ type: 'paragraph', id, text })
+          },
+        )
         await db
           .update(attempts)
           .set({

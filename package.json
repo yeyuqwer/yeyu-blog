@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node db/migrate.mjs && next build",
     "start": "next start",
     "ts:check": "tsc --noEmit",
     "lint": "biome check --max-diagnostics=100 .",

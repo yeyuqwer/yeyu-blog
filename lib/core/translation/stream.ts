@@ -12,6 +12,7 @@ export async function streamBatch(
   title: string,
   rows: z.input<typeof paragraph>[],
   signal: AbortSignal,
+  totalMs: number,
   update: (id: string, text: string) => void,
 ) {
   const { TRANSLATION_MODEL: model, TRANSLATION_API_KEY: apiKey } = serverEnv
@@ -40,7 +41,7 @@ export async function streamBatch(
     maxOutputTokens: 4096,
     maxRetries: 0,
     streamRetries: 0,
-    timeout: { firstChunkMs: 20000, chunkMs: 15000, totalMs: 75000 },
+    timeout: { firstChunkMs: 20000, chunkMs: 15000, totalMs },
     abortSignal: signal,
     onError: () => {
       /* The route reports a sanitized error and releases the attempt. */
