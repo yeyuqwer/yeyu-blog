@@ -30,7 +30,7 @@ export function useThemeToggle() {
 
     root.setAttribute('data-theme-switching', '')
     let themeApplied = false
-    try {
+    async function animateTheme(flower: HTMLElement) {
       flower.showPopover()
       const drawing = flower.getAnimations({ subtree: true })
       await Promise.all(drawing.map(animation => animation.finished))
@@ -41,12 +41,16 @@ export function useThemeToggle() {
         themeApplied = true
       })
       await transition.finished
-    } catch {
-      if (!themeApplied) setTheme(nextTheme)
-    } finally {
-      if (flower.matches(':popover-open')) flower.hidePopover()
-      root.removeAttribute('data-theme-switching')
     }
+
+    await animateTheme(flower)
+      .catch(() => {
+        if (!themeApplied) setTheme(nextTheme)
+      })
+      .finally(() => {
+        root.removeAttribute('data-theme-switching')
+        if (flower.matches(':popover-open')) flower.hidePopover()
+      })
   }
 
   return { resolvedTheme, toggleTheme }
