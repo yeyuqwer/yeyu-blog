@@ -29,6 +29,7 @@ export function useThemeToggle() {
     }
 
     root.setAttribute('data-theme-switching', '')
+    let themeApplied = false
     try {
       flower.showPopover()
       const drawing = flower.getAnimations({ subtree: true })
@@ -37,8 +38,11 @@ export function useThemeToggle() {
       const transition = document.startViewTransition(() => {
         flower.hidePopover()
         flushSync(() => setTheme(nextTheme))
+        themeApplied = true
       })
       await transition.finished
+    } catch {
+      if (!themeApplied) setTheme(nextTheme)
     } finally {
       if (flower.matches(':popover-open')) flower.hidePopover()
       root.removeAttribute('data-theme-switching')
