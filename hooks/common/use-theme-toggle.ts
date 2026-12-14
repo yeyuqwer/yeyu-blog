@@ -17,7 +17,16 @@ export function useThemeToggle() {
     }
 
     const flower = document.getElementById('theme-switch-flower')
-    if (!flower) return
+    if (
+      !flower ||
+      typeof flower.showPopover !== 'function' ||
+      typeof flower.hidePopover !== 'function' ||
+      typeof flower.getAnimations !== 'function' ||
+      typeof document.startViewTransition !== 'function'
+    ) {
+      setTheme(nextTheme)
+      return
+    }
 
     root.setAttribute('data-theme-switching', '')
     try {
