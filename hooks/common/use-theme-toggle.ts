@@ -17,10 +17,20 @@ export function useThemeToggle() {
     }
 
     const flower = document.getElementById('theme-switch-flower')
-    if (!flower) return
+    if (
+      !flower ||
+      typeof flower.showPopover !== 'function' ||
+      typeof flower.hidePopover !== 'function' ||
+      typeof flower.getAnimations !== 'function' ||
+      typeof document.startViewTransition !== 'function'
+    ) {
+      setTheme(nextTheme)
+      return
+    }
 
     root.setAttribute('data-theme-switching', '')
-    try {
+    let themeApplied = false
+    async function animateTheme(flower: HTMLElement) {
       flower.showPopover()
       const drawing = flower.getAnimations({ subtree: true })
       await Promise.all(drawing.map(animation => animation.finished))
@@ -28,12 +38,19 @@ export function useThemeToggle() {
       const transition = document.startViewTransition(() => {
         flower.hidePopover()
         flushSync(() => setTheme(nextTheme))
+        themeApplied = true
       })
       await transition.finished
-    } finally {
-      if (flower.matches(':popover-open')) flower.hidePopover()
-      root.removeAttribute('data-theme-switching')
     }
+
+    await animateTheme(flower)
+      .catch(() => {
+        if (!themeApplied) setTheme(nextTheme)
+      })
+      .finally(() => {
+        root.removeAttribute('data-theme-switching')
+        if (flower.matches(':popover-open')) flower.hidePopover()
+      })
   }
 
   return { resolvedTheme, toggleTheme }
