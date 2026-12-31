@@ -29,10 +29,7 @@ export default function Header() {
   return (
     <header
       aria-hidden={!isHeaderVisible}
-      className={cn(
-        'font-header sticky top-5 z-20 mx-auto mt-5 mb-4 h-10 w-[calc(100%-2rem)] max-w-[550px] overflow-hidden rounded-full bg-black text-white shadow-[0_4px_10px_rgba(0,0,0,0.1)] transition-[opacity,translate,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-[hidden]:-translate-y-[140%] data-[hidden]:opacity-0 motion-reduce:transition-none sm:h-12 dark:bg-white/15 dark:shadow-[0_10px_28px_rgba(0,0,0,0.24)] dark:backdrop-blur-xl',
-        !isHeaderVisible && 'pointer-events-none',
-      )}
+      className="font-header relative z-20 mx-auto mt-5 mb-4 h-10 w-[calc(100%-2rem)] max-w-[550px] shrink-0 translate-y-0 overflow-hidden rounded-full bg-black text-white shadow-[0_4px_10px_rgba(0,0,0,0.1)] transition-[opacity,translate,background-color,box-shadow] duration-200 ease-out data-[hidden]:pointer-events-none data-[hidden]:-translate-y-2.5 data-[hidden]:opacity-0 data-[hidden]:duration-150 data-[hidden]:ease-in motion-reduce:transition-none sm:h-12 dark:bg-white/15 dark:shadow-[0_10px_28px_rgba(0,0,0,0.24)] dark:backdrop-blur-xl"
       data-hidden={!isHeaderVisible ? '' : undefined}
       inert={!isHeaderVisible}
     >

@@ -1,57 +1,23 @@
 'use client'
 
 import type { ComponentProps, FC } from 'react'
-import { useEffect, useReducer, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CopyButton } from '@/ui/shadcn/copy-button'
-
-type CopyTarget = {
-  content: string
-  element: HTMLElement
-  id: string
-}
-
-type CopyTargetState = {
-  signature: string
-  targets: CopyTarget[]
-}
-
-type CopyTargetAction =
-  { type: 'clear' } | { type: 'sync'; signature: string; targets: CopyTarget[] }
-
-const initialCopyTargetState: CopyTargetState = {
-  signature: '',
-  targets: [],
-}
-
-function copyTargetReducer(state: CopyTargetState, action: CopyTargetAction): CopyTargetState {
-  switch (action.type) {
-    case 'clear':
-      return initialCopyTargetState
-    case 'sync':
-      return action.signature === state.signature
-        ? state
-        : {
-            signature: action.signature,
-            targets: action.targets,
-          }
-  }
-}
 
 export const MarkdownCodeBlockEnhancer: FC<
   ComponentProps<'div'> & {
     rootSelector: string
   }
 > = ({ rootSelector }) => {
-  const [copyTargetState, dispatch] = useReducer(copyTargetReducer, initialCopyTargetState)
+  const [copyTargets, setCopyTargets] = useState<
+    { content: string; element: HTMLElement; id: string }[]
+  >([])
   const nextCopyRootIdRef = useRef(0)
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(rootSelector)
-    if (root == null) {
-      dispatch({ type: 'clear' })
-      return
-    }
+    if (root == null) return
 
     const scrollToHeading = (anchor: HTMLAnchorElement) => {
       const href = anchor.getAttribute('href') ?? ''
@@ -71,29 +37,26 @@ export const MarkdownCodeBlockEnhancer: FC<
     }
 
     const syncCopyTargets = () => {
-      const nextTargets = Array.from(
-        root.querySelectorAll<HTMLElement>('[data-code-copy-root="true"]'),
-      ).map(element => {
+      const nextTargets: typeof copyTargets = []
+      const elements = root.querySelectorAll<HTMLElement>('[data-code-copy-root="true"]')
+      for (const element of elements) {
+        const content = element.closest('.md-code-block')?.querySelector('pre code')?.textContent
+        if (content == null) continue
+
         if (element.dataset.codeCopyRootId == null) {
           element.dataset.codeCopyRootId = String(nextCopyRootIdRef.current++)
         }
 
-        const content =
-          element.closest('.md-code-block')?.querySelector<HTMLElement>('pre code')?.textContent ??
-          ''
-
-        return {
+        nextTargets.push({
           content,
           element,
           id: element.dataset.codeCopyRootId,
-        }
-      })
+        })
+      }
 
-      const nextSignature = nextTargets
-        .map(target => `${target.id}:${target.content}`)
-        .join('\u0000')
-
-      dispatch({ type: 'sync', signature: nextSignature, targets: nextTargets })
+      setCopyTargets(previous =>
+        previous.length === 0 && nextTargets.length === 0 ? previous : nextTargets,
+      )
     }
 
     const handleRootClick = (event: MouseEvent) => {
@@ -117,27 +80,21 @@ export const MarkdownCodeBlockEnhancer: FC<
 
     syncCopyTargets()
 
-    const observer = new MutationObserver(() => {
-      syncCopyTargets()
-    })
-
-    observer.observe(root, {
-      childList: true,
-      subtree: true,
-    })
+    const observer = new MutationObserver(syncCopyTargets)
+    observer.observe(root, { childList: true })
 
     root.addEventListener('click', handleRootClick)
 
     return () => {
       observer.disconnect()
       root.removeEventListener('click', handleRootClick)
-      dispatch({ type: 'clear' })
+      setCopyTargets([])
     }
   }, [rootSelector])
 
   return (
     <>
-      {copyTargetState.targets.map(target =>
+      {copyTargets.map(target =>
         createPortal(
           <CopyButton
             content={target.content}

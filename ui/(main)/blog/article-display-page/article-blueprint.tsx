@@ -1,15 +1,16 @@
 'use client'
 
-import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 export function ArticleBlueprint({ children }: { children: ReactNode }) {
   const contentRef = useRef<HTMLDivElement>(null)
   const planRef = useRef<HTMLDivElement>(null)
   const [shapes, setShapes] = useState<
-    { id: string; kind: 'text' | 'box'; x: number; y: number; width: number; height: number }[]
+    | { id: string; kind: 'text' | 'box'; x: number; y: number; width: number; height: number }[]
+    | null
   >([])
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const content = contentRef.current
     const plan = planRef.current
     if (
@@ -20,17 +21,26 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
       return
 
     const measure = () => {
-      if (getComputedStyle(plan).visibility === 'hidden') return
+      if (!plan.isConnected || getComputedStyle(plan).visibility === 'hidden') return
 
       const bounds = plan.getBoundingClientRect()
-      const nextShapes: typeof shapes = []
-      const elements = content.querySelectorAll<HTMLElement>(
-        '[data-article-blueprint-text], #article-content :is(h1, h2, h3, h4, h5, h6, p, li, pre, table, .md-image-frame, video)',
-      )
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return
 
-      for (const [elementIndex, element] of elements.entries()) {
-        if (nextShapes.length >= 48) break
-        if (element.parentElement?.closest('pre, table') != null) continue
+      const nextShapes: NonNullable<typeof shapes> = []
+      const range = document.createRange()
+      const walker = document.createTreeWalker(content, NodeFilter.SHOW_ELEMENT, node => {
+        const element = node as Element
+        if (element.matches('code, thead, tbody, tfoot, svg')) return NodeFilter.FILTER_REJECT
+        return element.matches(
+          'h1, h2, h3, h4, h5, h6, time, p, li, pre, table, .md-image-frame, video',
+        )
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_SKIP
+      })
+
+      for (let elementIndex = 0; nextShapes.length < 48; elementIndex++) {
+        const element = walker.nextNode() as Element | null
+        if (element == null) break
 
         const rect = element.getBoundingClientRect()
         if (rect.top >= bounds.bottom) break
@@ -57,7 +67,6 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
         // Nested blocks draw their own lines instead of duplicating the parent range.
         if (element.querySelector('p, li, .md-image-frame, video') != null) continue
 
-        const range = document.createRange()
         range.selectNodeContents(element)
         const lines = new Map<
           number,
@@ -112,51 +121,59 @@ export function ArticleBlueprint({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div className="motion-safe:animate-blueprint-rise relative w-full max-w-3xl">
+    <div className="relative w-full max-w-3xl">
       <div ref={contentRef} className="motion-safe:animate-article-blueprint-reveal">
         {children}
       </div>
 
-      <div
-        ref={planRef}
-        aria-hidden
-        className="motion-safe:animate-blueprint-plan pointer-events-none absolute inset-x-6 inset-y-2 z-10 hidden motion-safe:block"
-      >
-        <div className="absolute -inset-4 bg-[radial-gradient(circle,var(--theme-primary)_0.65px,transparent_0.8px)] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)] bg-size-[12px_12px] opacity-20" />
-        <div className="border-theme-primary/30 corner-squircle absolute inset-0 rounded-xl border border-dashed" />
-        <div className="border-theme-primary/15 absolute -inset-x-3 inset-y-0 border-y border-dashed" />
-        <div className="border-theme-primary/15 absolute inset-x-0 -inset-y-3 border-x border-dashed" />
+      {shapes != null && (
+        <div
+          ref={planRef}
+          aria-hidden
+          onAnimationEnd={event => {
+            if (event.target === event.currentTarget) setShapes(null)
+          }}
+          className="motion-safe:animate-blueprint-plan pointer-events-none absolute inset-x-6 inset-y-2 z-10 hidden max-h-dvh motion-safe:block"
+        >
+          <div className="absolute -inset-4 bg-[radial-gradient(circle,var(--theme-primary)_0.65px,transparent_0.8px)] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)] bg-size-[12px_12px] opacity-20" />
+          <div className="border-theme-primary/30 corner-squircle absolute inset-0 rounded-xl border border-dashed" />
+          <div className="border-theme-primary/15 absolute -inset-x-3 inset-y-0 border-y border-dashed" />
+          <div className="border-theme-primary/15 absolute inset-x-0 -inset-y-3 border-x border-dashed" />
 
-        <svg aria-hidden className="text-theme-primary absolute inset-0 size-full overflow-visible">
-          {shapes.map((shape, index) => (
-            <g
-              key={shape.id}
-              className="motion-safe:animate-blueprint-rule"
-              style={{ animationDelay: `${Math.min(index * 18, 140)}ms` }}
-            >
-              <rect
-                x={shape.x}
-                y={shape.y}
-                width={shape.width}
-                height={shape.height}
-                rx={shape.kind === 'text' ? shape.height / 2 : 6}
-                fill="currentColor"
-                fillOpacity={shape.kind === 'text' ? 0.14 : 0.03}
-                stroke={shape.kind === 'box' ? 'currentColor' : 'none'}
-                strokeOpacity={0.35}
-                strokeDasharray="4 4"
-              />
-              {shape.kind === 'text' && (
-                <path
-                  d={`M ${shape.x + shape.width} ${shape.y - 2} v ${shape.height + 4}`}
-                  stroke="currentColor"
-                  strokeOpacity={0.4}
+          <svg
+            aria-hidden
+            className="text-theme-primary absolute inset-0 size-full overflow-visible"
+          >
+            {shapes.map((shape, index) => (
+              <g
+                key={shape.id}
+                className="motion-safe:animate-blueprint-rule"
+                style={{ animationDelay: `${Math.min(index * 18, 140)}ms` }}
+              >
+                <rect
+                  x={shape.x}
+                  y={shape.y}
+                  width={shape.width}
+                  height={shape.height}
+                  rx={shape.kind === 'text' ? shape.height / 2 : 6}
+                  fill="currentColor"
+                  fillOpacity={shape.kind === 'text' ? 0.14 : 0.03}
+                  stroke={shape.kind === 'box' ? 'currentColor' : 'none'}
+                  strokeOpacity={0.35}
+                  strokeDasharray="4 4"
                 />
-              )}
-            </g>
-          ))}
-        </svg>
-      </div>
+                {shape.kind === 'text' && (
+                  <path
+                    d={`M ${shape.x + shape.width} ${shape.y - 2} v ${shape.height + 4}`}
+                    stroke="currentColor"
+                    strokeOpacity={0.4}
+                  />
+                )}
+              </g>
+            ))}
+          </svg>
+        </div>
+      )}
     </div>
   )
 }

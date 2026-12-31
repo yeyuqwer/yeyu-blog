@@ -35,14 +35,12 @@ export default function ArticleDisplayPage({
           <header className="flex flex-col items-center justify-center gap-3 text-center">
             {sanitizedTitleHtml != null && (
               <h1
-                data-article-blueprint-text
                 id={titleId || undefined}
                 className="text-3xl leading-tight font-semibold text-balance text-zinc-950 md:text-4xl dark:text-zinc-50"
                 dangerouslySetInnerHTML={{ __html: sanitizedTitleHtml }}
               />
             )}
             <time
-              data-article-blueprint-text
               dateTime={createdAt.toISOString()}
               className="border-b border-dashed border-zinc-400/60 font-mono text-[0.78rem] tracking-wide text-zinc-500 md:text-[0.82rem] dark:border-zinc-600/70 dark:text-zinc-400"
             >
@@ -55,7 +53,9 @@ export default function ArticleDisplayPage({
             className={customMarkdownTheme}
             dangerouslySetInnerHTML={{ __html: sanitizedBody }}
           />
-          <ArticleImageLoadEnhancer rootSelector="#article-content" />
+          {sanitizedBody.includes('<img ') && (
+            <ArticleImageLoadEnhancer rootSelector="#article-content" />
+          )}
           <MarkdownCodeBlockEnhancer rootSelector="#article-content" />
           <ArticleScrollProgress
             sections={headings.map(({ id, level, text }) => ({ id, label: text, level }))}

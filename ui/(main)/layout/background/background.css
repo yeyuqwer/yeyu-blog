@@ -76,10 +76,10 @@
 .site-whiteboard {
   --frame-border: clamp(4px, 0.55vw, 8px);
   --frame-radius: 2rem;
-  --scroll-blur-height: 56px;
+  --whiteboard-background: rgb(252 254 255 / 0.9);
   border: var(--frame-border) solid rgb(255 255 255 / 0.42);
   border-radius: var(--frame-radius);
-  background: rgb(252 254 255 / 0.9);
+  background: var(--whiteboard-background);
   background-clip: padding-box;
   box-shadow:
     0 8px 24px rgb(15 23 42 / 0.12),
@@ -105,57 +105,22 @@ body:has(> [data-slot="scroll-progress"][data-open="true"]) [data-main-scroll-ov
   backdrop-filter: blur(1px);
 }
 
-[data-main-scroll-container]:has(+ [data-main-scroll-overlay] > [data-main-scroll-blur]) {
-  /* Slide the fade below the viewport when the last line comes into view. */
-  mask-image: linear-gradient(
-    to top,
-    transparent,
-    rgb(0 0 0 / 0.06) calc(var(--scroll-blur-height) * 0.12),
-    rgb(0 0 0 / 0.32) calc(var(--scroll-blur-height) * 0.32),
-    rgb(0 0 0 / 0.68) calc(var(--scroll-blur-height) * 0.55),
-    rgb(0 0 0 / 0.92) calc(var(--scroll-blur-height) * 0.78),
-    rgb(0 0 0 / 0.99) calc(var(--scroll-blur-height) * 0.92),
-    black var(--scroll-blur-height)
-  );
-  mask-size: 100% calc(100% + var(--scroll-blur-height));
-  mask-repeat: no-repeat;
-  mask-position: top;
-  transition: mask-position 300ms ease;
-}
-
-[data-main-scroll-container]:has(+ [data-main-scroll-overlay] > [data-main-scroll-blur="true"]) {
-  mask-position: bottom;
-}
-
-[data-main-scroll-blur] > div {
-  position: absolute;
-  inset: auto 0 0;
-  opacity: 0.55;
+[data-main-scroll-blur] {
+  background-color: var(--whiteboard-background);
+  backdrop-filter: blur(2px);
   mask-image: linear-gradient(
     transparent,
-    rgb(0 0 0 / 10%),
-    rgb(0 0 0 / 35%),
-    rgb(0 0 0 / 65%),
-    rgb(0 0 0 / 90%),
+    rgb(0 0 0 / 0.08) 22%,
+    rgb(0 0 0 / 0.32) 45%,
+    rgb(0 0 0 / 0.68) 68%,
+    rgb(0 0 0 / 0.94) 88%,
     black
   );
-  transition: opacity 300ms ease;
-}
-
-[data-main-scroll-blur="false"] > div {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-main-scroll-container]:has(+ [data-main-scroll-overlay] > [data-main-scroll-blur]),
-  [data-main-scroll-blur] > div {
-    transition: none;
-  }
 }
 
 .dark .site-whiteboard {
+  --whiteboard-background: rgb(8 13 24 / 0.96);
   border-color: rgb(255 255 255 / 0.22);
-  background: rgb(8 13 24 / 0.96);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow:

@@ -6,7 +6,6 @@ import ArticleDisplayPage from '@/ui/(main)/blog/article-display-page'
 import DeferredCommentCard from '@/ui/(main)/blog/comment-card/deferred-comment-card'
 import { OriginalOnly } from '@/ui/components/provider/main/language-provider'
 import HorizontalDividingLine from '@/ui/components/shared/horizontal-dividing-line'
-import { MainScrollBlur } from '@/ui/components/shared/main-scroll-blur'
 
 export async function BlogDetail({ slug, language }: { slug: string; language: Language }) {
   const record = await publicArticle(slug, language)
@@ -26,7 +25,6 @@ export async function BlogDetail({ slug, language }: { slug: string; language: L
       />
       <HorizontalDividingLine />
       <DeferredCommentCard articleId={id} />
-      <MainScrollBlur />
     </div>
   )
 }

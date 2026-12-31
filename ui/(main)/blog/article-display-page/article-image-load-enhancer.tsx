@@ -109,10 +109,7 @@ export function ArticleImageLoadEnhancer({ rootSelector }: { rootSelector: strin
       markImages()
     })
 
-    observer.observe(root, {
-      childList: true,
-      subtree: true,
-    })
+    observer.observe(root, { childList: true })
 
     root.addEventListener('load', handleImageSettled, true)
     root.addEventListener('error', handleImageSettled, true)

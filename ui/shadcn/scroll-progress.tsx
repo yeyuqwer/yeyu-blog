@@ -6,19 +6,20 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
-  useSpring,
 } from "motion/react"
 
 import { cn } from "@/lib/utils/common/shadcn"
-import {
-  type ScrollContainerSnapshot,
-  subscribeScrollContainer,
-} from "@/lib/utils/common/scroll-container-store"
+import { subscribeScrollContainer } from "@/lib/utils/common/scroll-container-store"
 
 export type ScrollProgressSection = { id: string; label: string; level: number }
 
 const easeInOut = [0.65, 0, 0.35, 1] as const
 const layerFade = { duration: 0.24, ease: easeInOut } as const
+const labelVariants = {
+  enter: (direction: number) => ({ y: direction * 40 }),
+  active: { y: 0 },
+  exit: (direction: number) => ({ y: -direction * 40 }),
+}
 
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
@@ -28,12 +29,11 @@ type Size = { width: number; height: number }
 const getSectionPaddingLeft = (level: number, rootLevel: number) =>
   `${Math.max(level - rootLevel, 0)}rem`
 
-const findActiveSectionId = (
-  headingPositions: { id: string; top: number }[],
-  anchorPosition: number,
-  initialId: string | undefined
+const findActiveSectionIndex = (
+  headingPositions: { index: number; top: number }[],
+  anchorPosition: number
 ) => {
-  let activeId = initialId
+  let activeIndex = 0
   let lowerIndex = 0
   let upperIndex = headingPositions.length - 1
 
@@ -46,11 +46,11 @@ const findActiveSectionId = (
       continue
     }
 
-    activeId = heading.id
+    activeIndex = heading.index
     lowerIndex = middleIndex + 1
   }
 
-  return activeId
+  return activeIndex
 }
 
 export type ScrollProgressProps = React.ComponentProps<"div"> & {
@@ -68,103 +68,79 @@ const ScrollProgress = ({
 }: ScrollProgressProps) => {
   const reduceMotion = useReducedMotion()
 
-  const scrollYProgress = useMotionValue(0)
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.3,
-  })
+  const progress = useMotionValue(0)
 
-  const [activeId, setActiveId] = React.useState<string | undefined>(sections[0]?.id)
+  const [active, setActive] = React.useState({ index: 0, direction: 1 })
   const [open, setOpen] = React.useState(false)
 
-  const activeIdRef = React.useRef(activeId)
+  const activeIndexRef = React.useRef(0)
   const scrollLock = React.useRef(false)
   const scrollLockTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const scrollOverflow = React.useRef<string | null>(null)
+
+  const activateSection = React.useCallback((index: number) => {
+    const previous = activeIndexRef.current
+    if (previous === index) return
+
+    activeIndexRef.current = index
+    setActive({ index, direction: index > previous ? 1 : -1 })
+  }, [])
 
   React.useEffect(() => {
     const scroller = containerRef?.current
     if (scroller == null) return
 
-    let headingPositions: { id: string; top: number }[] = []
-    let latestSnapshot: ScrollContainerSnapshot | null = null
+    let headingPositions: { index: number; top: number }[] = []
     let layoutVersion = -1
     let measurementFrame: number | null = null
 
-    const updateActiveSection = (snapshot: ScrollContainerSnapshot) => {
+    const updateActiveSection = (scrollTop: number) => {
       if (scrollLock.current || headingPositions.length === 0) return
 
-      const nextActiveId = findActiveSectionId(
-        headingPositions,
-        snapshot.scrollTop + offset,
-        sections[0]?.id
-      )
-
-      if (activeIdRef.current === nextActiveId) return
-
-      activeIdRef.current = nextActiveId
-      setActiveId(nextActiveId)
+      activateSection(findActiveSectionIndex(headingPositions, scrollTop + offset))
     }
     const measureHeadingPositions = () => {
       measurementFrame = null
-      if (latestSnapshot == null) return
 
       const containerTop = scroller.getBoundingClientRect().top
-      const scrollTop = latestSnapshot.scrollTop
+      const scrollTop = scroller.scrollTop
+      headingPositions = []
+      for (let index = 0; index < sections.length; index++) {
+        const heading = document.getElementById(sections[index].id)
+        if (heading == null) continue
 
-      headingPositions = sections.flatMap(({ id }) => {
-        const heading = document.getElementById(id)
-        if (heading == null) return []
+        headingPositions.push({
+          index,
+          top: heading.getBoundingClientRect().top - containerTop + scrollTop,
+        })
+      }
 
-        return [
-          {
-            id,
-            top: heading.getBoundingClientRect().top - containerTop + scrollTop,
-          },
-        ]
-      })
-
-      if (latestSnapshot != null) updateActiveSection(latestSnapshot)
-    }
-    const scheduleHeadingMeasurement = () => {
-      if (measurementFrame != null) return
-      measurementFrame = requestAnimationFrame(measureHeadingPositions)
+      updateActiveSection(scrollTop)
     }
 
     const unsubscribe = subscribeScrollContainer(scroller, snapshot => {
-      latestSnapshot = snapshot
-
       const scrollRange = snapshot.scrollHeight - snapshot.clientHeight
-      scrollYProgress.set(
+      progress.set(
         scrollRange > 0 ? Math.min(snapshot.scrollTop / scrollRange, 1) : 0
       )
 
       if (layoutVersion !== snapshot.layoutVersion) {
         layoutVersion = snapshot.layoutVersion
-        scheduleHeadingMeasurement()
+        if (measurementFrame == null) {
+          measurementFrame = requestAnimationFrame(measureHeadingPositions)
+        }
       }
 
-      updateActiveSection(snapshot)
+      if (measurementFrame == null) updateActiveSection(snapshot.scrollTop)
     })
-
-    scheduleHeadingMeasurement()
 
     return () => {
       unsubscribe()
       if (measurementFrame != null) cancelAnimationFrame(measurementFrame)
     }
-  }, [sections, containerRef, offset, scrollYProgress])
+  }, [sections, containerRef, offset, progress, activateSection])
 
-  const label = sections.find((s) => s.id === activeId)?.label
-  const activeIndex = Math.max(
-    sections.findIndex(({ id }) => id === activeId),
-    0
-  )
-  const rootLevel =
-    sections.length === 0
-      ? 1
-      : Math.min(...sections.map(({ level }) => level))
+  const rootLevel = open ? Math.min(...sections.map(({ level }) => level)) : 0
 
   const collapsedRef = React.useRef<HTMLDivElement>(null)
   const openRef = React.useRef<HTMLDivElement>(null)
@@ -189,13 +165,11 @@ const ScrollProgress = ({
       }
     }
 
-    measure()
     const ro = new ResizeObserver(measure)
     if (collapsedRef.current) ro.observe(collapsedRef.current)
     if (openRef.current) ro.observe(openRef.current)
-    document.fonts?.ready.then(measure).catch(() => {})
     return () => ro.disconnect()
-  }, [sections])
+  }, [])
 
   React.useEffect(() => {
     if (!open) return
@@ -221,7 +195,7 @@ const ScrollProgress = ({
 
   React.useEffect(() => () => clearTimeout(scrollLockTimer.current), [])
 
-  const selectSection = (id: string) => {
+  const selectSection = (index: number) => {
     const scroller = containerRef?.current
     scrollLock.current = true
     clearTimeout(scrollLockTimer.current)
@@ -232,13 +206,12 @@ const ScrollProgress = ({
       reduceMotion ? 0 : 700
     )
 
-    activeIdRef.current = id
-    setActiveId(id)
+    activateSection(index)
     setOpen(false)
     if (scroller != null && scrollOverflow.current != null) {
       scroller.style.overflow = scrollOverflow.current
     }
-    document.getElementById(id)?.scrollIntoView({
+    document.getElementById(sections[index].id)?.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start",
     })
@@ -262,31 +235,13 @@ const ScrollProgress = ({
       <div className="pointer-events-none invisible absolute" aria-hidden>
         <div
           ref={collapsedRef}
-          className="flex h-10 w-[min(18.75rem,calc(100vw-2rem))] items-center justify-between gap-3 px-2"
-        >
-          <span className="flex min-w-0 items-center gap-3">
-            <span className="h-6 w-6 shrink-0" />
-            <span className="truncate text-base font-medium leading-5">
-              {label}
-            </span>
-          </span>
-          <span className="h-6 w-6 shrink-0" />
-        </div>
+          className="h-10 w-[min(18.75rem,calc(100vw-2rem))]"
+        />
         <div
           ref={openRef}
-          className="max-h-[calc(100dvh-6rem)] w-[min(31.25rem,calc(100vw-2rem))] overflow-hidden px-5 pt-5 pb-14"
+          className="max-h-[calc(100dvh-6rem)] w-[min(31.25rem,calc(100vw-2rem))]"
           style={{ height: 100 + 26.57 * sections.length }}
-        >
-          {sections.map((s) => (
-            <div
-              key={s.id}
-              className="flex h-5 items-center pr-3 text-base font-medium leading-5"
-              style={{ paddingLeft: getSectionPaddingLeft(s.level, rootLevel) }}
-            >
-              <span className="whitespace-nowrap">{s.label}</span>
-            </div>
-          ))}
-        </div>
+        />
       </div>
 
       {size && (
@@ -329,12 +284,12 @@ const ScrollProgress = ({
                 transition={layerFade}
               >
                 {sections.map((s, i) => {
-                  const isActive = s.id === activeId
+                  const isActive = i === active.index
                   return (
                     <li key={s.id}>
                       <button
                         type="button"
-                        onClick={() => selectSection(s.id)}
+                        onClick={() => selectSection(i)}
                         className={cn(
                           "flex h-5 min-w-0 w-full cursor-pointer items-center corner-squircle rounded-md pr-3 text-left text-base font-medium leading-5 transition-colors",
                           isActive
@@ -355,7 +310,7 @@ const ScrollProgress = ({
                           transition={{
                             duration: 0.3,
                             ease: easeInOut,
-                            delay: reduceMotion ? 0 : 0.04 + i * 0.03,
+                            delay: reduceMotion ? 0 : 0.04 + Math.min(i, 8) * 0.03,
                           }}
                         >
                           {s.label}
@@ -387,23 +342,21 @@ const ScrollProgress = ({
               />
 
               <span className="relative h-10 min-w-0 flex-1 overflow-hidden">
-                <motion.ul
-                  data-slot="scroll-progress-label"
-                  className="pointer-events-none absolute top-2.5 left-0 flex w-full flex-col gap-5 text-base font-medium leading-5 text-white"
-                  initial={false}
-                  animate={{ y: -40 * activeIndex }}
-                  transition={
-                    reduceMotion
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 300, damping: 30 }
-                  }
-                >
-                  {sections.map(({ id, label: sectionLabel }) => (
-                    <li key={id} className="h-5 w-full truncate">
-                      {sectionLabel}
-                    </li>
-                  ))}
-                </motion.ul>
+                <AnimatePresence initial={false} custom={active.direction}>
+                  <motion.span
+                    key={active.index}
+                    data-slot="scroll-progress-label"
+                    className="pointer-events-none absolute inset-x-0 top-2.5 truncate text-base font-medium leading-5 text-white"
+                    custom={active.direction}
+                    variants={labelVariants}
+                    initial="enter"
+                    animate="active"
+                    exit="exit"
+                    transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }}
+                  >
+                    {sections[active.index]?.label}
+                  </motion.span>
+                </AnimatePresence>
               </span>
             </span>
 

@@ -13,8 +13,9 @@ export default function DeferredCommentCard({ articleId }: { articleId: number }
 
   useEffect(() => {
     const root = rootRef.current
+    const scrollContainer = root?.closest('[data-main-scroll-container]')
 
-    if (root == null) return
+    if (root == null || scrollContainer == null) return
 
     let isMounted = true
     const observer = new IntersectionObserver(
@@ -28,7 +29,7 @@ export default function DeferredCommentCard({ articleId }: { articleId: number }
           setLoadedCommentCard(() => CommentCard)
         })
       },
-      { rootMargin: '800px 0px' },
+      { root: scrollContainer, rootMargin: '800px 0px' },
     )
 
     observer.observe(root)
